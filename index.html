@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fredrick Ilesanmi builds</title>
+<meta name="claude:search" content="Portfolio page for Fredrick Ilesanmi, an AI and automation engineer in London. A hiring manager picks the role they are hiring for and the page reorders 19 public GitHub builds to show the ones that matter, with results from paid work, a short animated demo of each build with a second scenario to try, three tools that run live in the page, the real test results for 16 of them, run commands and links. Bold grotesque type on cool grey with a yellow highlighter accent.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Plan: an evidence file. Cool paper, navy ink, one yellow highlighter that marks whatever matches the reader's role. Left aligned, one column of argument then a grid of builds that re-sorts. */
+:root{--paper:#EDF0F3;--card:#F8FAFB;--ink:#101B33;--muted:#55607A;--line:#C9D0DA;--mark:#FFC53D;--on-mark:#101B33;--pass:#0B7A5E;
+--display:"Bricolage Grotesque","Arial Narrow",Arial,sans-serif;--body:"IBM Plex Sans","Segoe UI",Helvetica,Arial,sans-serif;--mono:"IBM Plex Mono",Menlo,Consolas,monospace;--ease:cubic-bezier(.2,0,0,1)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#0E1526;--card:#151E33;--ink:#E8ECF4;--muted:#9AA6BF;--line:#2A3550;--pass:#4FD1A5}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#0E1526;--card:#151E33;--ink:#E8ECF4;--muted:#9AA6BF;--line:#2A3550;--pass:#4FD1A5}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.55 var(--body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--mark);outline-offset:2px}
+button{font:inherit;color:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
+.top strong{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.01em}
+.top nav{display:flex;flex-wrap:wrap;gap:6px 20px}
+.hero{padding:clamp(36px,7vw,84px) 0 28px}
+.hero h1{font-weight:800;font-size:clamp(40px,8.2vw,104px);line-height:.94;letter-spacing:-.035em;max-width:13ch}
+.hero .lede{max-width:56ch;margin:26px 0 0;font-size:clamp(17px,1.6vw,20px);color:var(--muted)}
+.ask{margin:40px 0 14px;font-family:var(--display);font-weight:600;font-size:22px}
+.roles{display:flex;flex-wrap:wrap;gap:10px}
+.roles button{background:transparent;border:1.5px solid var(--ink);border-radius:999px;padding:10px 18px;font-weight:500;font-size:16px;transition:background .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+.roles button:hover{background:color-mix(in srgb,var(--mark) 35%,transparent)}
+.roles button:active{transform:scale(.97)}
+.roles button[aria-pressed="true"]{background:var(--mark);color:var(--on-mark);border-color:var(--mark)}
+</style>
+<div class="wrap">
+  <header class="top">
+    <strong>Fredrick Ilesanmi</strong>
+    <nav aria-label="Contact">
+      <span>London, remote or hybrid</span>
+      <a href="https://www.linkedin.com/in/fredrick-ilesanmi/">LinkedIn</a>
+      <a href="https://github.com/Fzinoo1">GitHub</a>
+      <a href="#contact">Get in touch</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Tell me the role. I'll show you the proof.</h1>
+    <p class="lede">I build AI agents and automations that people at work keep using. Everything below is public on GitHub, with a short demo of each build and the test results to back it up. Pick what you are hiring for and the page sorts itself around it. Three of the builds you can <a href="#try-it">try yourself</a>.</p>
+    <p class="ask" id="ask">What are you hiring for?</p>
+    <div class="roles" role="group" aria-labelledby="ask">
+      <button type="button" data-role="all" aria-pressed="true">Show me everything</button>
+      <button type="button" data-role="ai-engineer" aria-pressed="false">AI engineer</button>
+      <button type="button" data-role="copilot" aria-pressed="false">Copilot Studio and Power Platform</button>
+      <button type="button" data-role="automation" aria-pressed="false">Automation engineer</button>
+      <button type="button" data-role="adoption" aria-pressed="false">AI adoption and enablement</button>
+      <button type="button" data-role="governance" aria-pressed="false">AI governance</button>
+      <button type="button" data-role="product" aria-pressed="false">Product and strategy</button>
+    </div>
+  </section>
+</div>
+
+<style>
+.case{background:var(--ink);color:var(--paper);margin-top:18px}
+.case .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,64px);padding-top:clamp(32px,5vw,56px);padding-bottom:clamp(32px,5vw,56px)}
+.case h2{font-weight:800;font-size:clamp(26px,3.4vw,42px);line-height:1.05;letter-spacing:-.02em}
+.case .q{margin:18px 0 0;font-size:16px;opacity:.8;max-width:40ch}
+.case .q b{font-weight:600;opacity:1}
+.facts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.facts li{display:grid;grid-template-columns:minmax(96px,150px) minmax(0,1fr);gap:18px;align-items:baseline;padding:14px 0;border-top:1px solid color-mix(in srgb,var(--paper) 22%,transparent)}
+.facts li:first-child{border-top:0;padding-top:0}
+.facts .n{font-family:var(--display);font-weight:800;font-size:clamp(26px,3vw,36px);letter-spacing:-.02em;color:var(--mark);font-variant-numeric:tabular-nums;line-height:1}
+.facts .d{font-size:16px}
+.src{margin:16px 0 0;font-size:14px;opacity:.7}
+.swap{transition:opacity .2s var(--ease),transform .28s var(--ease)}
+.swap.out{opacity:0;transform:translateY(8px)}
+@media (max-width:760px){.case .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="case" aria-live="polite">
+  <div class="wrap">
+    <div class="swap" id="case-l">
+      <h2 id="case-h">Three years of building AI that gets used</h2>
+      <p class="q" id="case-q"><b>Ask me about:</b> the finance and compliance teams who did not trust AI, and what changed their minds.</p>
+    </div>
+    <div class="swap" id="case-r">
+      <ul class="facts" id="case-f">
+        <li><span class="n">15+</span><span class="d">Copilot agents built end to end, from the business problem to support after launch</span></li>
+        <li><span class="n">70%</span><span class="d">of routine policy and process queries resolved by my policy assistant without escalation</span></li>
+        <li><span class="n">25% to 75%</span><span class="d">regular weekly AI use in resistant finance and compliance teams, in eight weeks</span></li>
+      </ul>
+      <p class="src">Figures are from paid work at Obira (formerly ChatKYC) and CTI Consulting. The builds below are personal projects on synthetic data.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.builds{padding-top:clamp(36px,6vw,72px);padding-bottom:24px}
+.bh{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:baseline;margin-bottom:22px}
+.bh h2{font-weight:800;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.02em}
+.bh p{margin:0;color:var(--muted);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;align-items:start}
+.b{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--line);padding:20px 20px 16px;display:grid;gap:10px;transition:opacity .28s var(--ease),border-color .28s var(--ease)}
+.b.hit{border-left-color:var(--mark)}
+.b.dim{opacity:.42}
+.b.dim:hover,.b.dim:focus-within{opacity:1}
+.b h3{font-weight:600;font-size:20px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.b p{margin:0}
+.b .what{font-size:16px}
+.b .shows{font-size:15px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;font-size:13px}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:2px 8px;color:var(--muted)}
+.tags .t{border-color:var(--pass);color:var(--pass);font-weight:600;font-variant-numeric:tabular-nums}
+.act{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:15px;font-weight:500;padding-top:4px}
+.act button{background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
+.run{display:grid;grid-template-rows:0fr;transition:grid-template-rows .28s var(--ease)}
+.run.open{grid-template-rows:1fr}
+.run>div{overflow:hidden;min-height:0}
+.run pre{margin:6px 0 0;background:var(--ink);color:var(--paper);padding:14px;font:400 13px/1.6 var(--mono);overflow-x:auto;border-radius:4px}
+.run .cp{margin-top:8px;font-size:14px;background:var(--mark);color:var(--on-mark);border:0;border-radius:999px;padding:5px 14px;text-decoration:none}
+</style>
+<style>
+.live{padding-top:clamp(36px,6vw,72px)}
+.live h2{font-weight:800;font-size:clamp(28px,3.6vw,44px);letter-spacing:-.02em}
+.live .sub{margin:8px 0 20px;color:var(--muted);max-width:62ch}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.tabs button{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;font-weight:500}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--paper)}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;border:1.5px solid var(--ink);background:var(--card)}
+.tool[hidden]{display:none}
+.tin{padding:20px;display:grid;gap:12px;align-content:start;border-right:1.5px solid var(--ink)}
+.tout{padding:20px;display:grid;gap:12px;align-content:start}
+.tin h3,.tout h3{font-size:18px;font-weight:600}
+.f{display:grid;gap:4px;font-size:14px;color:var(--muted)}
+.f select,.f input[type=number]{font:inherit;font-size:15px;color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:6px;padding:7px 9px;width:100%}
+.f2{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.ck{display:flex;gap:8px;align-items:center;font-size:15px}
+.ck input{width:18px;height:18px;accent-color:var(--ink)}
+.f input[type=range]{width:100%;accent-color:var(--ink)}
+.big{font-family:var(--display);font-weight:800;font-size:clamp(30px,4.4vw,48px);letter-spacing:-.02em;line-height:1;text-transform:capitalize}
+.big small{font-size:16px;font-weight:500;color:var(--muted);letter-spacing:0;text-transform:none;margin-left:8px}
+.pill{display:inline-block;border-radius:999px;padding:3px 12px;font-size:13px;font-weight:600;background:var(--mark);color:var(--on-mark)}
+.barrow{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.barrow div{height:10px;background:var(--line);border-radius:5px;overflow:hidden}
+.barrow div i{display:block;height:100%;background:var(--ink);border-radius:5px;transition:width .35s var(--ease)}
+.barrow b{text-align:right;font-variant-numeric:tabular-nums}
+.why{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
+.why li{padding-left:14px;border-left:3px solid var(--mark)}
+.note{font-size:13px;color:var(--muted);margin:0}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.rk li{display:grid;grid-template-columns:26px minmax(0,1fr) 50px auto;gap:10px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:8px 10px;font-size:14.5px}
+.rk li b{font-variant-numeric:tabular-nums;text-align:right}
+.rk li em{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:2px 9px;border:1.5px solid var(--line);white-space:nowrap}
+.rk li em.now{background:var(--pass);border-color:var(--pass);color:#fff}
+.rk li em.no{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+@media (max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.tin{border-right:0;border-bottom:1.5px solid var(--ink)}}
+</style>
+<section class="wrap live" id="try-it">
+  <h2>Try three of them yourself</h2>
+  <p class="sub">These run for real in your browser. Each one uses the same rules as the build, rewritten in JavaScript for this page. Change an input and the answer changes.</p>
+  <div class="tabs" role="tablist" aria-label="Live tools">
+    <button type="button" role="tab" aria-selected="true" data-tool="t-gov">Is this AI use case safe to build?</button>
+    <button type="button" role="tab" aria-selected="false" data-tool="t-road">Which idea should we build first?</button>
+    <button type="button" role="tab" aria-selected="false" data-tool="t-cra">How risky is this customer?</button>
+  </div>
+
+  <div class="tool" id="t-gov">
+    <div class="tin">
+      <h3>Describe the use case</h3>
+      <div class="f2">
+        <label class="f">Hours saved a month<input type="number" id="g-hours" min="0" value="60"></label>
+        <label class="f">People affected<input type="number" id="g-people" min="0" value="40"></label>
+        <label class="f">Quality benefit<select id="g-quality"><option value="0">None</option><option value="1">Some</option><option value="2" selected>Clear</option><option value="3">Large</option></select></label>
+        <label class="f">Is the data ready?<select id="g-data"><option value="1">No</option><option value="2" selected>Partly</option><option value="3">Yes</option></select></label>
+        <label class="f">How simple is the build?<select id="g-simple"><option value="1">Complex</option><option value="2">Moderate</option><option value="3" selected>Simple</option></select></label>
+        <label class="f">How easy is the change for people?<select id="g-change"><option value="1">Hard</option><option value="2" selected>Moderate</option><option value="3">Easy</option></select></label>
+        <label class="f">Personal data<select id="g-pd"><option value="none">None</option><option value="personal" selected>Personal data</option><option value="special_category">Special category data</option></select></label>
+        <label class="f">Role in decisions about people<select id="g-role"><option value="none" selected>None</option><option value="informs_human">Informs a person</option><option value="recommends">Recommends an outcome</option><option value="decides">Decides on its own</option></select></label>
+        <label class="f">Who sees the output?<select id="g-aud"><option value="internal">Staff only</option><option value="client_facing_reviewed" selected>Clients, after a person reviews it</option><option value="client_facing_direct">Clients, with no review</option></select></label>
+        <label class="f">What can it do?<select id="g-auto"><option value="suggests" selected>Suggests only</option><option value="acts_with_approval">Acts after approval</option><option value="acts_alone">Acts on its own</option></select></label>
+        <label class="f">Where does the data go?<select id="g-loc"><option value="tenant" selected>Stays in our own systems</option><option value="approved_vendor">An approved vendor</option><option value="unapproved">An unapproved tool</option></select></label>
+      </div>
+      <label class="ck"><input type="checkbox" id="g-reg"> It supports a regulated activity</label>
+    </div>
+    <div class="tout" aria-live="polite">
+      <div><span class="pill" id="g-tier"></span></div>
+      <div class="big" id="g-dec"></div>
+      <p class="note" id="g-why"></p>
+      <div class="barrow"><span>Value</span><div><i id="g-vb"></i></div><b id="g-v"></b></div>
+      <div class="barrow"><span>Feasibility</span><div><i id="g-fb"></i></div><b id="g-f"></b></div>
+      <h3>Why this risk tier</h3><ul class="why" id="g-reasons"></ul>
+      <h3 id="g-ch"></h3><ul class="why" id="g-controls"></ul>
+      <p class="note">From <a href="https://github.com/Fzinoo1/ai-governance-pack">ai-governance-pack</a>, src/governance/score.py. The Python version has 65 passing tests.</p>
+    </div>
+  </div>
+
+  <div class="tool" id="t-road" hidden>
+    <div class="tin">
+      <h3>What matters most to you?</h3>
+      <label class="f"><span>Value to members: <b id="r-mv-o"></b></span><input type="range" id="r-mv" min="0" max="100" value="40"></label>
+      <label class="f"><span>Keeping cost down: <b id="r-co-o"></b></span><input type="range" id="r-co" min="0" max="100" value="20"></label>
+      <label class="f"><span>Keeping risk down: <b id="r-ri-o"></b></span><input type="range" id="r-ri" min="0" max="100" value="20"></label>
+      <label class="f"><span>Keeping effort down: <b id="r-ef-o"></b></span><input type="range" id="r-ef" min="0" max="100" value="20"></label>
+      <p class="note">Move a slider and the nine ideas re-rank. The four always share 100%. Anything rated 5 for risk is never automated, whatever it scores.</p>
+      <p class="note">From <a href="https://github.com/Fzinoo1/member-services-ai-roadmap">member-services-ai-roadmap</a>, scoring/score.py, with the repo's nine made-up use cases for a fictional membership body.</p>
+    </div>
+    <div class="tout" aria-live="polite"><h3>The ranking</h3><ol class="rk" id="r-list"></ol></div>
+  </div>
+
+  <div class="tool" id="t-cra" hidden>
+    <div class="tin">
+      <h3>Describe the customer</h3>
+      <div class="f2">
+        <label class="f">Country risk<select id="c-country"><option value="low">Low</option><option value="medium" selected>Medium</option><option value="high">High</option><option value="prohibited">Prohibited</option></select></label>
+        <label class="f">Customer type<select id="c-type"><option value="individual">Individual</option><option value="sole_trader">Sole trader</option><option value="private_company" selected>Private company</option><option value="trust">Trust</option><option value="charity">Charity</option><option value="listed_company">Listed company</option></select></label>
+        <label class="f">Product<select id="c-product"><option value="current_account">Current account</option><option value="savings">Savings</option><option value="international_payments" selected>International payments</option><option value="trade_finance">Trade finance</option><option value="card">Card</option></select></label>
+        <label class="f">How they joined<select id="c-channel"><option value="face_to_face">Face to face</option><option value="digital_verified" selected>Online, identity verified</option><option value="introducer">Through an introducer</option><option value="non_face_to_face">Not face to face</option></select></label>
+        <label class="f">Expected monthly turnover, £<input type="number" id="c-turnover" min="0" step="1000" value="60000"></label>
+      </div>
+      <label class="ck"><input type="checkbox" id="c-pep"> Politically exposed person</label>
+      <label class="ck"><input type="checkbox" id="c-sanctions"> Sanctions match</label>
+      <label class="ck"><input type="checkbox" id="c-media"> Adverse media</label>
+    </div>
+    <div class="tout" aria-live="polite">
+      <div class="big"><span id="c-rating"></span><small id="c-score"></small></div>
+      <p class="note" id="c-dd"></p>
+      <div id="c-bars" style="display:grid;gap:8px"></div>
+      <ul class="why" id="c-over"></ul>
+      <p class="note">From <a href="https://github.com/Fzinoo1/cra-calculation-engine">cra-calculation-engine</a>, with a made-up methodology for the example. The Python version has 47 passing tests.</p>
+    </div>
+  </div>
+</section>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i);},txt=function(i,t){$(i).textContent=t;};
+  function list(id,items){var u=$(id);u.textContent='';items.forEach(function(t){var li=document.createElement('li');li.textContent=t;u.appendChild(li);});}
+  document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-selected',String(x===b));$(x.dataset.tool).hidden=x!==b;});});});
+
+  // ai-governance-pack: src/governance/score.py
+  var TIERS=['low','medium','high','stop'];
+  var CONTROLS={low:['Named business owner','Approved tool and approved data location','Acceptable use policy read and accepted by every user','User checks the output before using it','Entry in the use-case register'],
+    medium:['Data protection screening completed and filed','Evaluation set with an agreed pass mark, run before launch and after any change','Named human reviews output before it leaves the team or reaches a client','Inputs, outputs and the reviewer are logged','Quarterly review of quality, incidents and use','Guidance and training for users'],
+    high:['Full data protection impact assessment, signed off by the data protection officer','Sign-off by compliance and the accountable senior manager','Adversarial and edge-case testing, including bias testing where people are affected','Live monitoring with thresholds and an off switch','People are told when AI is involved and how to reach a human','Incident and complaint route tested before launch','Pilot with a small group first, with exit criteria']};
+  function band(x,e){return e.filter(function(v){return x>=v;}).length;}
+  function gov(){
+    var hours=+$('g-hours').value||0,people=+$('g-people').value||0;
+    var value=1+band(hours,[10,40,100,250])+band(people,[25,100])+(+$('g-quality').value);
+    var feas=(+$('g-data').value)+(+$('g-simple').value)+(+$('g-change').value);
+    var pd=$('g-pd').value,role=$('g-role').value,aud=$('g-aud').value,auto=$('g-auto').value,loc=$('g-loc').value,reg=$('g-reg').checked,o=[];
+    var personal=pd!=='none',client=aud!=='internal';
+    if(loc==='unapproved')o.push(['stop','Data would leave approved systems']);
+    if(role==='decides')o.push(['stop','Makes a significant decision about a person with no human involved']);
+    if(pd==='special_category')o.push(['high','Uses special category data']);
+    if(role==='recommends')o.push(['high','Ranks or recommends an outcome for a person']);
+    if(aud==='client_facing_direct')o.push(['high','Output reaches clients with no human review']);
+    if(auto==='acts_alone')o.push(['high','Takes actions in other systems without approval']);
+    if(reg&&role==='informs_human')o.push(['high','Feeds a regulated decision about a person']);
+    if(personal)o.push(['medium','Uses personal data']);
+    if(aud==='client_facing_reviewed')o.push(['medium','Output reaches clients after human review']);
+    if(role==='informs_human'&&!reg)o.push(['medium','Informs a decision about a person']);
+    if(reg)o.push(['medium','Supports a regulated activity']);
+    if(auto==='acts_with_approval')o.push(['medium','Takes actions in other systems after approval']);
+    if(loc==='approved_vendor'&&(personal||client))o.push(['medium','Personal or client data is processed by a vendor']);
+    var tier=o.reduce(function(m,x){return TIERS.indexOf(x[0])>TIERS.indexOf(m)?x[0]:m;},'low');
+    var d;
+    if(tier==='stop')d=['Do not proceed as designed','Redesign so a rule in the stop list no longer applies'];
+    else if(value>=6&&feas>=6)d=tier==='high'?['Pilot with full controls','High value and buildable, but high risk']:['Do now','High value, buildable, and the risk is manageable with standard controls'];
+    else if(value>=6)d=['Prepare','High value, but not ready to build: fix data, complexity or change first'];
+    else if(tier==='low'&&feas>=7)d=['Quick win','Modest value, low risk and easy: let the team run it'];
+    else d=['Backlog','Value does not yet justify the effort and controls'];
+    var ctl=[];if(tier!=='stop')TIERS.slice(0,TIERS.indexOf(tier)+1).forEach(function(l){ctl=ctl.concat(CONTROLS[l]);});
+    txt('g-tier',tier==='stop'?'Stop':'Risk tier: '+tier);txt('g-dec',d[0]);txt('g-why',d[1]+'.');
+    txt('g-v',value+'/10');$('g-vb').style.width=value*10+'%';txt('g-f',feas+'/9');$('g-fb').style.width=feas/9*100+'%';
+    var rs=o.filter(function(x){return x[0]===tier;}).map(function(x){return x[1];});list('g-reasons',rs.length?rs:['No risk rule applies']);
+    txt('g-ch',tier==='stop'?'No controls can fix this design':ctl.length+' controls needed before it goes live');list('g-controls',ctl);
+  }
+  ['g-hours','g-people','g-quality','g-data','g-simple','g-change','g-pd','g-role','g-aud','g-auto','g-loc','g-reg'].forEach(function(i){$(i).addEventListener('input',gov);$(i).addEventListener('change',gov);});
+
+  // member-services-ai-roadmap: scoring/score.py and data/use_cases.csv
+  var UC=[['UC-01','Microsoft 365 Copilot rollout for staff',4,3,2,2],['UC-02','Member enquiries agent',5,2,3,3],['UC-03','Renewals reminder automation',4,1,1,2],['UC-04','Event booking assistant',3,3,2,4],['UC-05','Professional development record summaries',3,3,3,3],['UC-06','Consultation response drafting',3,2,4,3],['UC-07','Membership application triage',4,3,4,4],['UC-08','Committee paper summaries',2,1,2,1],['UC-09','Complaints routing',3,3,5,4]];
+  var rk=$('r-list'),rows={};
+  UC.forEach(function(u){var li=document.createElement('li');li.innerHTML='<span class="n"></span><span></span><b></b><em></em>';li.children[1].textContent=u[1];rk.appendChild(li);rows[u[0]]=li;});
+  function road(first){
+    var w=['r-mv','r-co','r-ri','r-ef'].map(function(i){return +$(i).value;}),sum=w.reduce(function(a,b){return a+b;},0)||1;w=w.map(function(x){return x/sum;});
+    ['r-mv-o','r-co-o','r-ri-o','r-ef-o'].forEach(function(i,k){txt(i,Math.round(w[k]*100)+'%');});
+    var sc=UC.map(function(u){var v=Math.round((w[0]*u[2]+w[1]*(6-u[3])+w[2]*(6-u[4])+w[3]*(6-u[5]))*100)/100;return [u,v];});
+    sc.sort(function(a,b){return b[1]-a[1]||(a[0][0]<b[0][0]?-1:1);});
+    var before={};UC.forEach(function(u){before[u[0]]=rows[u[0]].getBoundingClientRect().top;});
+    sc.forEach(function(p,i){var u=p[0],v=p[1],li=rows[u[0]],dec=u[4]>=5?'Do not automate':v>=3.8?'Build now':v>=3.2?'Next':'Later';
+      li.children[0].textContent=i+1;li.children[2].textContent=v.toFixed(2);li.children[3].textContent=dec;li.children[3].className=dec==='Build now'?'now':dec==='Do not automate'?'no':'';rk.appendChild(li);});
+    if(first===true||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+    UC.forEach(function(u){var li=rows[u[0]],dy=before[u[0]]-li.getBoundingClientRect().top;if(!dy)return;li.style.transition='none';li.style.transform='translateY('+dy+'px)';requestAnimationFrame(function(){requestAnimationFrame(function(){li.style.transition='transform .4s cubic-bezier(.2,0,0,1)';li.style.transform='';});});});
+  }
+  ['r-mv','r-co','r-ri','r-ef'].forEach(function(i){$(i).addEventListener('input',road);});
+
+  // cra-calculation-engine: methodology/cra_methodology.yaml and cra_engine/engine.py
+  var F=[['Jurisdiction',.30,'c-country',{low:10,medium:45,high:85,prohibited:100}],['Customer type',.20,'c-type',{individual:20,sole_trader:35,private_company:45,trust:80,charity:60,listed_company:15}],['Product',.20,'c-product',{current_account:30,savings:15,international_payments:75,trade_finance:85,card:25}],['Channel',.10,'c-channel',{face_to_face:10,digital_verified:30,introducer:65,non_face_to_face:70}]];
+  var RT=[['low',0,36,'standard'],['medium',35,24,'standard'],['high',60,12,'enhanced'],['prohibited',101,0,'decline']],RN=RT.map(function(r){return r[0];});
+  function cra(){
+    var parts=F.map(function(f){return [f[0],f[1],f[3][$(f[2]).value]];}),t=Math.max(0,+$('c-turnover').value||0);
+    parts.push(['Expected turnover',.20,t<5000?10:t<25000?30:t<100000?55:t<500000?75:90]);
+    var total=parts.reduce(function(a,p){return a+Math.round(p[1]*p[2]*10);},0)/10,score=Math.round(total*10+1e-9)/10;
+    var rating=RT.filter(function(r){return score>=r[1];}).pop()[0],ov=[];
+    [[$('c-pep').checked,'high','Politically exposed person'],[$('c-sanctions').checked,'prohibited','Sanctions match'],[$('c-country').value==='prohibited','prohibited','Prohibited jurisdiction'],[$('c-media').checked,'medium','Adverse media']].forEach(function(o){if(!o[0])return;ov.push(o[2]+': rating is at least '+o[1]);if(RN.indexOf(o[1])>RN.indexOf(rating))rating=o[1];});
+    var b=RT[RN.indexOf(rating)];txt('c-rating',rating);txt('c-score','score '+score.toFixed(1)+' of 100');
+    txt('c-dd',b[3]==='decline'?'Decline. This customer cannot be taken on.':b[3].charAt(0).toUpperCase()+b[3].slice(1)+' due diligence, reviewed every '+b[2]+' months.');
+    var box=$('c-bars');box.textContent='';parts.forEach(function(p){var r=document.createElement('div');r.className='barrow';r.innerHTML='<span></span><div><i></i></div><b></b>';r.children[0].textContent=p[0]+' ('+Math.round(p[1]*100)+'%)';r.querySelector('i').style.width=p[2]+'%';r.children[2].textContent=(p[1]*p[2]).toFixed(1);box.appendChild(r);});
+    list('c-over',ov);
+  }
+  ['c-country','c-type','c-product','c-channel','c-turnover','c-pep','c-sanctions','c-media'].forEach(function(i){$(i).addEventListener('input',cra);$(i).addEventListener('change',cra);});
+  gov();road(true);cra();
+})();
+</script>
+
+<main class="wrap builds">
+  <div class="bh">
+    <h2>The builds</h2>
+    <p id="count">19 public repositories. 869 automated tests passed across 16 of them when run on 23 December 2026.</p>
+  </div>
+  <div class="grid" id="grid">
+
+    <article class="b" data-r="copilot governance ai-engineer">
+      <h3>cra-calculation-engine</h3>
+      <p class="what">A customer risk assessment engine for financial crime teams. The methodology lives in one file, a Python library does the scoring, and the same library serves a Power Apps screen through Azure Functions and a batch run for periodic reviews.</p>
+      <p class="shows">Shows: Python, Azure Functions, a Power Platform custom connector, an audit breakdown for every rating.</p>
+      <div class="tags"><span class="t">47 tests passed</span><span>Python</span><span>Azure Functions</span><span>Power Platform</span></div>
+      <div class="act"><a href="#try-it">Try it live</a><a href="https://github.com/Fzinoo1/cra-calculation-engine">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements-dev.txt
+pytest -q
+python -m batch.run_batch data/sample_customers.csv out/results.csv</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer governance">
+      <h3>kyc-compliance-agent-langgraph</h3>
+      <p class="what">An agent for customer onboarding at a regulated firm. It researches a Know Your Customer case with tools, scores risk with fixed rules, drafts the memo, then stops and waits for a person to approve.</p>
+      <p class="shows">Shows: agent design in LangGraph, human approval gates, agent evaluation.</p>
+      <div class="tags"><span class="t">35 tests passed</span><span>Python</span><span>LangGraph</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/kyc-compliance-agent-langgraph">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+kyc-eval --policy all</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer governance">
+      <h3>rag-eval-service</h3>
+      <p class="what">A question-answering service over UK private-renting guidance, built to be measured. Hybrid retrieval, answers with citations, and it declines when the documents do not cover the question. Includes an MCP server.</p>
+      <p class="shows">Shows: retrieval-augmented generation, evaluation harness, Model Context Protocol.</p>
+      <div class="tags"><span class="t">44 tests passed</span><span>Python</span><span>FastAPI</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/rag-eval-service">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+uvicorn rag_service.service:app --reload</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer">
+      <h3>llm-gateway</h3>
+      <p class="what">A gateway between applications and model providers. Apps ask for a tier, fast or smart, and the gateway picks the provider, falls back when one is down, prices each call and enforces a daily budget per client.</p>
+      <p class="shows">Shows: platform thinking, cost control, rate limiting, load testing.</p>
+      <div class="tags"><span class="t">28 tests passed</span><span>Python</span><span>Redis</span><span>Postgres</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/llm-gateway">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>docker compose up --build
+make loadtest</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer copilot">
+      <h3>azure-ai-foundry-starter</h3>
+      <p class="what">Infrastructure as code for an Azure AI Foundry environment, a pipeline that deploys it with no stored cloud secrets, and a Python agent that answers from uploaded documents.</p>
+      <p class="shows">Shows: Azure AI Foundry, Bicep, GitHub Actions with OpenID Connect.</p>
+      <p class="shows">Checked live on Azure on 23 December 2026: the deployed service passed its health check and got 20 of 20 evaluation cases right. It is switched off between demos to save cost.</p>
+      <div class="tags"><span class="t">45 tests passed</span><span class="t">Live check 20 of 20</span><span>Azure</span><span>Bicep</span><span>Python</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/azure-ai-foundry-starter">Open the repo</a></div>
+    </article>
+
+    <article class="b" data-r="copilot">
+      <h3>power-platform-alm-starter</h3>
+      <p class="what">A request and approval app on Dataverse: a Canvas app for requesters, a Model-driven app for approvers and a Power Automate approval flow. The solution lives in the repo as source and GitHub Actions promote it from dev to test to production.</p>
+      <p class="shows">Shows: Power Apps, Dataverse security roles, managed solutions, release pipelines.</p>
+      <div class="tags"><span>Power Platform</span><span>Dataverse</span><span>GitHub Actions</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/power-platform-alm-starter">Open the repo</a></div>
+    </article>
+
+    <article class="b" data-r="governance copilot adoption">
+      <h3>ai-governance-pack</h3>
+      <p class="what">An operating model for two questions: which AI use cases should we build, and what has to be true before each goes live? Nine short documents, scoring rules written as tested code, and nine worked use cases at a fictional wealth manager.</p>
+      <p class="shows">Shows: risk tiering, controls, a completed data protection impact assessment.</p>
+      <div class="tags"><span class="t">65 tests passed</span><span>Python</span><span>Policy as code</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/ai-governance-pack">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>pip install -e ".[dev]"
+python -m governance.build
+pytest -q</pre></div></div>
+    </article>
+
+    <article class="b" data-r="automation adoption">
+      <h3>hr-onboarding-automation</h3>
+      <p class="what">A new-starter onboarding workflow for an HR team, built twice: once in Zapier and once in n8n. Both use the same JavaScript and the same prompt, with a manager approval step.</p>
+      <p class="shows">Shows: Zapier, n8n, JavaScript code steps, approval before anything is sent.</p>
+      <div class="tags"><span class="t">54 tests passed</span><span>Zapier</span><span>n8n</span><span>JavaScript</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/hr-onboarding-automation">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>npm test
+npm run send -- --dry-run</pre></div></div>
+    </article>
+
+    <article class="b" data-r="automation ai-engineer">
+      <h3>document-intake-automation</h3>
+      <p class="what">Invoice and contract intake for a finance and operations team. Documents arrive by webhook or email, a service extracts and checks the fields, anything uncertain waits for a person, and every decision goes to an audit trail.</p>
+      <p class="shows">Shows: document extraction, n8n, human approval, audit logging.</p>
+      <div class="tags"><span class="t">98 tests passed</span><span>Python</span><span>FastAPI</span><span>n8n</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/document-intake-automation">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>make install
+make test
+make test-js</pre></div></div>
+    </article>
+
+    <article class="b" data-r="automation">
+      <h3>exhibitor-onboarding-sync</h3>
+      <p class="what">When an exhibitor signs a stand contract, the CRM sends a webhook. This service turns it into one invoice in finance and three onboarding tasks, and handles bad signatures, duplicate deliveries and flaky APIs without creating anything twice.</p>
+      <p class="shows">Shows: integration engineering, idempotency, webhook security, email classification.</p>
+      <div class="tags"><span class="t">74 tests passed</span><span>Node.js</span><span>MongoDB</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/exhibitor-onboarding-sync">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>npm run demo
+npm run eval</pre></div></div>
+    </article>
+
+    <article class="b" data-r="automation adoption">
+      <h3>marcomms-request-agent</h3>
+      <p class="what">An agent for the front door of a marketing and communications team. It takes a request, asks for whatever the brief is missing, writes a first draft, checks it against the brand rules, sends it to a named approver and logs every step.</p>
+      <p class="shows">Shows: request intake, brand rule checks, sign-off, audit trail.</p>
+      <div class="tags"><span class="t">32 tests passed</span><span>Python</span><span>FastAPI</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/marcomms-request-agent">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev,serve]"
+marcomms demo
+marcomms eval</pre></div></div>
+    </article>
+
+    <article class="b" data-r="adoption ai-engineer">
+      <h3>brand-world-agents</h3>
+      <p class="what">A small operating system for a creative team. A familiar strategy process, from insight to brief, becomes a set of agents with clear jobs, a skills library, brand checks and human approval, plus a way to check the agents are doing good work.</p>
+      <p class="shows">Shows: skills libraries, agent evaluation, a worked 8-week adoption plan.</p>
+      <div class="tags"><span class="t">139 tests passed</span><span>Python</span><span>LangGraph</span><span>MCP</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/brand-world-agents">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>make install
+make test</pre></div></div>
+    </article>
+
+    <article class="b" data-r="governance ai-engineer">
+      <h3>reporting-exception-triage</h3>
+      <p class="what">Triage for transaction-reporting exceptions. It decides whether a new rejection belongs to a known issue, finds every transaction that issue touches, collects the evidence, recommends a fix and sends anything unresolved to a person.</p>
+      <p class="shows">Shows: financial services operations, SQL impact assessment, evaluation against ground truth.</p>
+      <div class="tags"><span class="t">45 tests passed</span><span>Python</span><span>SQL</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/reporting-exception-triage">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python3.12 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -c requirements-lock.txt -e ".[dev]"
+ret build-data
+ret triage
+ret evaluate</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer">
+      <h3>contact-intent-router</h3>
+      <p class="what">Reads a customer's message, works out which of 77 banking intents it is, and decides whether a bot can answer or a person should. Trained and tested on the public Banking77 dataset.</p>
+      <p class="shows">Shows: intent classification, routing rules, held-out evaluation.</p>
+      <div class="tags"><span class="t">28 tests passed</span><span>Python</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/contact-intent-router">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>pip install -e ".[dev]"
+pytest -q</pre></div></div>
+    </article>
+
+    <article class="b" data-r="ai-engineer">
+      <h3>demand-forecast-anomaly</h3>
+      <p class="what">Daily demand forecasting for a contact service, with anomaly detection built on the forecast. It answers two questions: how many contacts should we expect over the next fortnight, and was yesterday unusual?</p>
+      <p class="shows">Shows: forecasting, backtesting, anomaly detection with intervals.</p>
+      <div class="tags"><span class="t">65 tests passed</span><span>Python</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/demand-forecast-anomaly">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>pip install -e ".[dev]"
+demandwatch backtest
+demandwatch report</pre></div></div>
+    </article>
+
+    <article class="b" data-r="product">
+      <h3>navigator-assist</h3>
+      <p class="what">A product case study and clickable prototype for GP practices in England. An AI first-sort helps care navigators clear online consultation requests faster, and a person still confirms every routing decision.</p>
+      <p class="shows">Shows: product thinking, a written case study, a working prototype.</p>
+      <div class="tags"><span>Prototype</span><span>Case study</span></div>
+      <div class="act"><a href="https://navigator-assist.lovable.app">Try the prototype</a><a href="https://github.com/Fzinoo1/navigator-assist">Open the repo</a></div>
+    </article>
+
+    <article class="b" data-r="product">
+      <h3>member-services-ai-roadmap</h3>
+      <p class="what">AI product ownership for a fictional membership organisation: the vision, a one-year roadmap, nine use cases scored and ranked in code, and a backlog for the top three planned into four two-week sprints.</p>
+      <p class="shows">Shows: prioritisation, roadmap, backlog and sprint planning.</p>
+      <div class="tags"><span class="t">17 tests passed</span><span>Python</span><span>Scrum</span></div>
+      <div class="act"><a href="https://fzinoo1.github.io/member-services-ai-roadmap/dashboard/">Open the dashboard</a><a href="https://github.com/Fzinoo1/member-services-ai-roadmap">Open the repo</a></div>
+    </article>
+
+    <article class="b" data-r="product governance">
+      <h3>ai-onboarding-strategy-pack</h3>
+      <p class="what">A worked consulting example: where AI should change how a UK retail bank opens accounts and checks identity, and where it should not. The answer in one line: help honest customers through the checks, and never let AI refuse anyone.</p>
+      <p class="shows">Shows: a point of view, an opportunity map, an operating model.</p>
+      <div class="tags"><span>Strategy</span><span>Worked example</span></div>
+      <div class="act"><a href="https://fzinoo1.github.io/ai-onboarding-strategy-pack/">Read it as a website</a><a href="https://github.com/Fzinoo1/ai-onboarding-strategy-pack">Open the repo</a></div>
+    </article>
+
+    <article class="b" data-r="product automation">
+      <h3>account-research-agent</h3>
+      <p class="what">A command-line tool for sales development. Give it a company name and website. It reads the company's public pages, pulls out hiring signals, scores the account and writes a brief with draft outreach.</p>
+      <p class="shows">Shows: research automation, scoring, working only from public pages.</p>
+      <div class="tags"><span class="t">53 tests passed</span><span>Python</span><span>CLI</span></div>
+      <div class="act"><a href="https://github.com/Fzinoo1/account-research-agent">Open the repo</a><button type="button" class="tog" aria-expanded="false">How to run it</button></div>
+      <div class="run"><div><pre>python3 -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -e ".[dev]"
+python -m account_research run --snapshots snapshots --out output</pre></div></div>
+    </article>
+
+  </div>
+</main>
+
+<style>
+.contact{border-top:1px solid var(--line);margin-top:40px;padding-top:clamp(36px,6vw,72px);padding-bottom:64px}
+.contact h2{font-weight:800;font-size:clamp(34px,6vw,72px);line-height:.98;letter-spacing:-.03em;max-width:16ch}
+.contact p{max-width:56ch;color:var(--muted);margin:20px 0 0}
+.ways{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.ways a{display:inline-block;background:var(--ink);color:var(--paper);text-decoration:none;font-weight:500;padding:12px 22px;border-radius:999px;transition:transform .12s var(--ease)}
+.ways a:first-child{background:var(--mark);color:var(--on-mark)}
+.ways a:active{transform:scale(.97)}
+.mail{font-family:var(--mono);font-size:15px;color:var(--ink)}
+</style>
+<footer class="wrap contact" id="contact">
+  <h2>Pick any build and ask me how it works.</h2>
+  <p>I can walk through the code, the tests and the decisions behind any of these on a call. I am in London, open to permanent and contract work, and available at one week's notice.</p>
+  <div class="ways">
+    <a href="https://www.linkedin.com/in/fredrick-ilesanmi/">Message me on LinkedIn</a>
+    <a href="mailto:freddieilesanmi@gmail.com">Email me</a>
+    <a href="https://github.com/Fzinoo1">See all the code</a>
+  </div>
+  <p class="mail">freddieilesanmi@gmail.com</p>
+</footer>
+
+<script>
+(function(){
+  var CASES={
+    'all':{h:'Three years of building AI that gets used',q:'the finance and compliance teams who did not trust AI, and what changed their minds.',f:[['15+','Copilot agents built end to end, from the business problem to support after launch'],['70%','of routine policy and process queries resolved by my policy assistant without escalation'],['25% to 75%','regular weekly AI use in resistant finance and compliance teams, in eight weeks']]},
+    'ai-engineer':{h:'Agents and LLM workflows that run in daily use',q:'how I test an agent before it goes anywhere near a user.',f:[['15+','Copilot agents built end to end'],['56 a month','compliance documents through my drafting workflow, with about 20 minutes of manual drafting removed from each'],['70%','of routine policy and process queries resolved without escalation']]},
+    'copilot':{h:'Copilot Studio agents, with the governance done properly',q:'how I move a solution from development to production without breaking it.',f:[['15+','Copilot agents built end to end'],['43 a week','queries answered by my policy assistant, used by more than 10 colleagues'],['2 hours to 20 minutes','the time to get a policy answer']]},
+    'automation':{h:'Manual work found, automated and kept running',q:'the drafting workflow, and why a person still reviews every document.',f:[['20 minutes','of manual drafting removed from each of roughly 56 compliance documents a month'],['Under a minute','first response on new enquiries, down from hours'],['3','client projects delivered end to end']]},
+    'adoption':{h:'Teams who went from wary to building their own agents',q:'the eight weeks that took weekly AI use from a quarter of colleagues to three quarters.',f:[['12','AI adoption programmes for four clients, for teams of up to 150'],['120+','staff upskilled in workshops and hackathons'],['40+','early adopters developed into a champions network']]},
+    'governance':{h:'AI in regulated work, with the controls built in',q:'what has to be true before I let an AI use case go live.',f:[['25% to 75%','weekly AI use in finance and compliance teams, won with source checking and human review'],['18','controls across three risk tiers in my public governance pack'],['Every one','of the compliance documents my workflow drafts is reviewed by a person before use']]},
+    'product':{h:'From a vague problem to a ranked plan and a prototype',q:'how I decide which use case to build first.',f:[['12','adoption programmes for four clients, around 1,000 colleagues reached'],['3','client projects scoped, built and handed over'],['9','candidate use cases scored and ranked in code in my roadmap build']]}
+  };
+  var grid=document.getElementById('grid'),cards=[].slice.call(grid.children),order=cards.slice();
+  var btns=[].slice.call(document.querySelectorAll('.roles button')),count=document.getElementById('count');
+  var L=document.getElementById('case-l'),R=document.getElementById('case-r');
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,first=true;
+
+  function fillCase(c){
+    document.getElementById('case-h').textContent=c.h;
+    document.getElementById('case-q').innerHTML='<b>Ask me about:</b> ';
+    document.getElementById('case-q').appendChild(document.createTextNode(c.q));
+    var ul=document.getElementById('case-f');ul.textContent='';
+    c.f.forEach(function(x){var li=document.createElement('li'),n=document.createElement('span'),d=document.createElement('span');n.className='n';d.className='d';n.textContent=x[0];d.textContent=x[1];li.appendChild(n);li.appendChild(d);ul.appendChild(li);});
+  }
+  function show(role){
+    if(!CASES[role])role='all';
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.dataset.role===role));});
+    var hits=order.filter(function(c){return role!=='all'&&c.dataset.r.split(' ').indexOf(role)>-1;});
+    var rest=order.filter(function(c){return hits.indexOf(c)<0;});
+    var before=cards.map(function(c){return c.getBoundingClientRect();});
+    hits.concat(rest).forEach(function(c){grid.appendChild(c);c.classList.toggle('hit',hits.indexOf(c)>-1);c.classList.toggle('dim',role!=='all'&&hits.indexOf(c)<0);});
+    if(!first&&!reduce){
+      cards.forEach(function(c,i){var a=c.getBoundingClientRect(),dx=before[i].left-a.left,dy=before[i].top-a.top;if(!dx&&!dy)return;
+        c.style.transition='none';c.style.transform='translate('+dx+'px,'+dy+'px)';
+        requestAnimationFrame(function(){requestAnimationFrame(function(){c.style.transition='transform .48s cubic-bezier(.2,0,0,1) '+Math.min(hits.indexOf(c)<0?120:hits.indexOf(c)*40,200)+'ms, opacity .28s cubic-bezier(.2,0,0,1), border-color .28s';c.style.transform='';});});});
+      L.classList.add('out');R.classList.add('out');
+      setTimeout(function(){fillCase(CASES[role]);L.classList.remove('out');setTimeout(function(){R.classList.remove('out');},70);},200);
+    }else{fillCase(CASES[role]);}
+    count.textContent=role==='all'?'19 public repositories. 869 automated tests passed across 16 of them when run on 23 December 2026.':hits.length+' builds match this role and are marked in yellow. The other '+rest.length+' are still below.';
+    first=false;
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){var r=b.dataset.role;if(r==='all'){history.replaceState(null,'',location.pathname+location.search);show('all');}else if(location.hash==='#'+r){show(r);}else{location.hash=r;}});});
+  addEventListener('hashchange',function(){var h=location.hash.slice(1);if(h!=='contact'&&h!=='try-it')show(h||'all');});
+  var h0=location.hash.slice(1);show(h0&&h0!=='contact'&&h0!=='try-it'?h0:'all');
+
+  document.querySelectorAll('.tog').forEach(function(t){
+    var run=t.closest('.b').querySelector('.run'),inner=run.firstElementChild,pre=inner.querySelector('pre');
+    var cp=document.createElement('button');cp.type='button';cp.className='cp';cp.textContent='Copy commands';inner.appendChild(cp);
+    cp.addEventListener('click',function(){var done=function(ok){cp.textContent=ok?'Copied':'Select the text to copy';setTimeout(function(){cp.textContent='Copy commands';},1600);};
+      try{navigator.clipboard.writeText(pre.textContent).then(function(){done(true);},function(){done(false);});}catch(e){done(false);}});
+    inner.inert=true;
+    t.addEventListener('click',function(){var open=run.classList.toggle('open');t.setAttribute('aria-expanded',String(open));t.textContent=open?'Hide the commands':'How to run it';inner.inert=!open;});
+  });
+})();
+</script>
+<style>
+.act .watch{background:var(--ink);color:var(--paper);border-radius:999px;padding:6px 14px;text-decoration:none;font-size:14px;transition:transform .12s var(--ease)}
+.act .watch:active{transform:scale(.97)}
+dialog.demo{border:0;padding:0;background:var(--card);color:var(--ink);width:min(680px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:10px;box-shadow:0 24px 80px rgba(8,14,30,.45);overflow:hidden}
+dialog.demo::backdrop{background:rgba(8,14,30,.62)}
+dialog.demo[open]{display:grid;grid-template-rows:auto auto auto minmax(0,1fr) auto;animation:dlg .36s var(--ease)}
+@keyframes dlg{from{opacity:0;transform:translateY(18px) scale(.98)}}
+.dh{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;padding:20px 22px 14px}
+.dh h2{font-weight:800;font-size:22px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.dh p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.dh button{background:none;border:1.5px solid var(--line);border-radius:999px;padding:6px 14px;font-size:14px;flex:none}
+.scn{display:flex;flex-wrap:wrap;gap:8px;padding:0 22px 14px}
+.scn:empty{display:none}
+.scn button{background:none;border:1.5px solid var(--ink);border-radius:999px;padding:6px 14px;font-size:14px;font-weight:500}
+.scn button[aria-pressed="true"]{background:var(--mark);border-color:var(--mark);color:var(--on-mark)}
+.steps li{cursor:pointer}
+.steps li:hover b{text-decoration:underline;text-underline-offset:3px}
+.stage{margin-top:12px;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;min-height:214px;background:var(--paper)}
+.stage:empty{border-color:var(--line)}
+.sh{background:var(--ink);color:var(--paper);font-size:13px;font-weight:500;padding:7px 14px}
+.sb{padding:12px 14px;display:grid;gap:8px}
+.sb .r{opacity:0;transform:translateY(8px);transition:opacity .28s var(--ease),transform .32s var(--ease)}
+.sb .r.in{opacity:1;transform:none}
+.sb .kv{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:baseline;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.sb .kv span{color:var(--muted)}
+.sb .kv b{font-weight:600;text-align:right}
+.sb .kv em{font-style:normal;font-size:12px;font-weight:600;border-radius:999px;padding:1px 9px}
+.sb .kv em.ok{color:var(--pass);border:1.5px solid var(--pass)}
+.sb .kv em.low{background:var(--mark);color:var(--on-mark)}
+.stage.doc{background:#fff;color:#1b2540}
+.stage.doc .kv span{color:#5a6478}
+.stage.doc .kv.hl.in b{background:var(--mark);color:var(--on-mark);padding:0 6px;border-radius:3px}
+.sb .tl{display:grid;gap:2px}
+.sb .tl code{font:500 13px/1.5 var(--mono);overflow-wrap:anywhere}
+.sb .tl span{font-size:15px;color:var(--muted);padding-left:14px;border-left:3px solid var(--mark)}
+.sb .li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:15px}
+.sb .li i{width:14px;height:14px;border-radius:50%;background:var(--pass);margin-top:5px}
+.sb .tx{font-size:15.5px;line-height:1.5}
+.sb .mg{display:grid;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:10px 10px 10px 2px;padding:9px 12px;max-width:92%}
+.sb .mg small{font-size:12px;color:var(--muted);font-weight:600}
+.sb .mg span{font-size:15.5px}
+.sb .ap{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:2px dashed var(--line);padding-top:10px;margin-top:2px}
+.sb .ap p{margin:0;flex:1 1 100%;font-weight:600;font-size:15px}
+.sb .ap button{border-radius:999px;padding:8px 18px;font-size:15px;font-weight:600;border:0;transition:transform .12s var(--ease)}
+.sb .ap button:active{transform:scale(.96)}
+.sb .ap .yes{background:var(--pass);color:#fff}
+.sb .ap .no{background:none;border:1.5px solid var(--ink)}
+.steps{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:4px 10px}
+.steps li{padding-bottom:6px;grid-template-columns:16px minmax(0,1fr);gap:8px}
+.steps li::before{display:none}
+.steps .dot{width:14px;height:14px;margin-top:5px}
+.steps b{font-size:14.5px}
+.bar{height:4px;background:var(--line)}
+.bar i{display:block;height:100%;width:0;background:var(--mark)}
+.dbody{overflow-y:auto;padding:18px 22px 8px}
+.item{background:var(--ink);color:var(--paper);border-radius:8px;padding:14px 16px;display:grid;gap:8px;opacity:0;transform:translateY(-10px);transition:opacity .3s var(--ease),transform .4s var(--ease)}
+.item.in{opacity:1;transform:none}
+.item .row{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center}
+.item .k{font-size:13px;opacity:.75}
+.item .v{font-size:15px}
+.chip{background:var(--mark);color:var(--on-mark);font-weight:600;font-size:13px;padding:3px 12px;border-radius:999px;transition:transform .28s cubic-bezier(.175,.885,.32,1.275)}
+.chip.pop{transform:scale(1.14)}
+.steps{list-style:none;margin:16px 0 0;padding:0;display:grid}
+.steps li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:14px;padding-bottom:16px;position:relative;opacity:.28;transition:opacity .3s var(--ease)}
+.steps li::before{content:"";position:absolute;left:10px;top:20px;bottom:-2px;width:2px;background:var(--line);transform-origin:top;transform:scaleY(0);transition:transform .6s var(--ease)}
+.steps li:last-child::before{display:none}
+.steps .dot{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);background:var(--card);margin-top:1px;transition:background .2s var(--ease),border-color .2s var(--ease),transform .3s cubic-bezier(.175,.885,.32,1.275)}
+.steps b{display:block;font-family:var(--display);font-weight:600;font-size:17px}
+.steps span{display:block;font-size:15px;color:var(--muted);max-height:0;overflow:hidden;opacity:0;transform:translateY(6px);transition:max-height .4s var(--ease),opacity .3s var(--ease) .08s,transform .3s var(--ease) .08s}
+.steps li.on{opacity:1}
+.steps li.on .dot{background:var(--mark);border-color:var(--mark);transform:scale(1.12)}
+.steps li.done .dot{background:var(--pass);border-color:var(--pass);transform:none}
+.steps li.done::before{transform:scaleY(1)}
+.steps li.on span,.steps li.done span{max-height:140px;opacity:1;transform:none}
+.steps li.done{opacity:.78}
+.res{margin:2px 0 14px;border:2px solid var(--pass);border-radius:8px;padding:12px 16px;font-size:16px;opacity:0;transform:scale(.96);transition:opacity .3s var(--ease),transform .4s cubic-bezier(.175,.885,.32,1.275)}
+.res.in{opacity:1;transform:none}
+.res b{color:var(--pass)}
+.tv .tc{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.tv .tc b{color:var(--pass)}
+.tv .tk{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.tv h4{font-family:var(--display);font-weight:600;font-size:16px;margin:18px 0 6px;text-transform:capitalize}
+.tv ul{list-style:none;margin:0;padding:0;display:grid;gap:3px}
+.tv li{display:grid;grid-template-columns:18px minmax(0,1fr);gap:8px;font-size:14.5px;color:var(--muted);transition:color .15s var(--ease)}
+.tv li i{width:14px;height:14px;margin-top:4px;border-radius:50%;border:1.5px solid var(--line);transition:background .15s var(--ease),border-color .15s var(--ease),transform .2s cubic-bezier(.175,.885,.32,1.275)}
+.tv li.ok{color:var(--ink)}
+.tv li.ok i{background:var(--pass);border-color:var(--pass);transform:scale(1.1)}
+.act .watch.t2{background:none;color:var(--ink);border:1.5px solid var(--ink)}
+.df{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;padding:12px 22px 16px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.df div{display:flex;gap:8px}
+.df button{background:var(--ink);color:var(--paper);border:0;border-radius:999px;padding:7px 16px;font-size:14px;font-weight:500}
+.df button.alt{background:none;color:var(--ink);border:1.5px solid var(--line)}
+</style>
+<dialog class="demo" id="demo" aria-labelledby="demo-t">
+  <div class="dh"><div><h2 id="demo-t"></h2><p id="demo-s"></p></div><button type="button" id="demo-x">Close</button></div>
+  <div class="scn" id="demo-scn" role="group" aria-label="Choose a scenario"></div>
+  <div class="bar"><i id="demo-bar"></i></div>
+  <div class="dbody">
+    <div class="item" id="demo-item"><div class="row"><span class="k" id="demo-k"></span><span class="chip" id="demo-chip"></span></div><div class="v" id="demo-v"></div></div>
+    <div class="stage" id="demo-stage"></div>
+    <ol class="steps" id="demo-steps"></ol>
+    <div class="res" id="demo-res"></div>
+    <div class="tv" id="demo-tv" hidden><p class="tc"><b id="tv-n">0</b> of <span id="tv-t"></span> tests passed</p><p class="tk" id="tv-k"></p><div id="tv-l"></div></div>
+  </div>
+  <div class="df"><span id="demo-note"></span><div><button type="button" class="alt" id="demo-sw"></button><button type="button" class="alt" id="demo-end">Skip to the end</button><button type="button" id="demo-again">Play again</button></div></div>
+</dialog>
+<script>
+(function(){
+  var D={
+'kyc-compliance-agent-langgraph':{k:'New onboarding case',v:'Harbour Lane Trading Ltd, private company, wants international payments',s:[['Intake','The case is logged with the documents the customer supplied.','Received'],['Research with tools','The agent looks up the company record, the directors and a sanctions list, one tool call at a time.','Researching'],['Score the risk','Fixed rules score the case. The model does not decide the rating.','Risk: medium'],['Draft the memo','The model writes the compliance memo from the evidence it gathered.','Memo drafted'],['Stop for a person','The agent pauses. A reviewer reads the memo and can reject it with comments, which sends it back to drafting.','Waiting for approval'],['Finalise','Approved. The memo and the full trail are saved.','Approved']],r:'One case researched, scored and drafted, with a person making the final call.'},
+'rag-eval-service':{k:'Question from a tenant',v:'"Can my landlord put the rent up in the middle of a fixed term?"',s:[['Guardrail','The question is checked before anything else. Attempts to pull out the system prompt are refused here.','Checked'],['Hybrid retrieval','Two searches run, one by meaning and one by keywords, and the results are merged into one ranking.','Passages found'],['Grounded answer','The model answers only from those passages and cites each one.','Answer drafted'],['Output check','The answer is checked for leaks and for claims with no source.','Verified'],['Or it declines','If the guidance does not cover the question, the service says so and gives no answer.','Answered with sources']],r:'An answer with citations, and an evaluation harness that measures how often that works.'},
+'llm-gateway':{k:'Request from an app',v:'POST /v1/chat, tier "smart", client key team-claims',s:[['Check the key','The gateway identifies which client is calling.','Client known'],['Rate limit','Too many calls this minute returns a 429. This one passes.','Within limit'],['Cache','An identical earlier question would come back free. This one is new.','Cache miss'],['Hold the budget','The estimated cost is held against the client\'s daily budget. A spent budget returns a 402.','Budget held'],['Pick a provider','The first provider for the smart tier is down, so the gateway falls back to the next one.','Fallback used'],['Price the call','The real cost is worked out from a config file and recorded against the client.','Priced and logged']],r:'The app got its answer and never needed to know which vendor served it.'},
+'azure-ai-foundry-starter':{k:'Pull request',v:'A change to infra/main.bicep',s:[['Build and preview','The pipeline builds the Bicep and comments on the pull request with exactly what would change in Azure.','Previewed'],['Merge','A reviewer reads the preview and merges.','Merged'],['Deploy with no secrets','GitHub signs in to Azure with OpenID Connect, so no cloud password is stored anywhere.','Deploying'],['Environment ready','The Foundry resource, the project and the model deployment exist, with role-based access.','Deployed'],['Agent answers','A Python agent uploads documents and answers questions from them with File Search.','Agent live']],r:'A whole AI environment rebuilt from code, behind an approval.'},
+'power-platform-alm-starter':{k:'Change made in the dev environment',v:'A new field on the Request Hub approval form',s:[['Export from dev','A workflow exports the solution and unpacks it into source files.','Exported'],['Pull request','The change shows up as a readable diff for review.','In review'],['Pack and check','On merge the solution is packed as managed and run through the solution checker.','Checked'],['Import to test','The managed solution is imported to the test environment.','In test'],['Approval gate','Production needs a named reviewer to approve.','Waiting for approval'],['Production','Approved and imported. The same package that was tested is the one that ships.','In production']],r:'An app change moved from dev to test to production with a review at each stage.'},
+'ai-governance-pack':{k:'Proposed use case',v:'An assistant that drafts replies to client complaints',s:[['Describe it','The use case is written down in one YAML entry: who uses it, what data it touches, what it decides.','Logged'],['Score it','Scoring rules, written as tested code, rate the impact and the risk.','Scored'],['Assign a tier','The risk rules that fire decide the tier.','Risk tier: medium'],['List the controls','The tier decides which of the 18 controls apply before go-live.','Controls listed'],['Build the register','The register, a summary and a chart are regenerated for all nine use cases.','Register updated']],r:'A clear answer to "can this go live, and what has to be true first?"'},
+'hr-onboarding-automation':{k:'New starter record',v:'A. Okafor, Operations Analyst, starts Monday',s:[['Trigger','A new row arrives from the HR sheet.','Received'],['Validate','A JavaScript step checks the record and tidies the fields. Bad records stop here with a reason.','Valid'],['Draft the welcome','The model drafts the welcome email and the first-week checklist.','Drafted'],['Guard the email','A second check makes sure the draft only says what the record supports.','Checked'],['Manager approval','The manager approves or rejects. Nothing is sent without a yes.','Waiting for approval'],['Send and log','Approved, sent and written to the log.','Sent']],r:'In a run on 30 made-up records, 6 were stopped at validation, 19 were approved and sent, and 5 were rejected by the approver.'},
+'document-intake-automation':{k:'Document arrives',v:'An invoice PDF, sent by email',s:[['Receive','The document comes in by webhook or email.','Received'],['Extract','A service pulls out the supplier, the amounts and the dates.','Extracted'],['Check','The fields are validated. Do the totals add up? Is anything missing?','Checked'],['Uncertain?','One field has low confidence, so the document waits for a person.','Waiting for approval'],['Approve','A person confirms the field.','Approved'],['Audit trail','Every decision, by the system or the person, is written to the audit trail.','Logged']],r:'Clean documents flow straight through. Doubtful ones wait for a person.'},
+'exhibitor-onboarding-sync':{k:'Webhook from the CRM',v:'Exhibitor signed a stand contract',s:[['Check the signature','The signature and timestamp are verified. A forged or stale request is rejected.','Signature valid'],['Validate','The payload is checked field by field.','Valid'],['Seen it before?','The CRM sends the same event twice. The second copy is recognised and ignored.','Duplicate ignored'],['Create the invoice','One invoice is created in finance. A flaky API is retried without creating a second invoice.','Invoice created'],['Create the tasks','Three onboarding tasks are created for customer success.','Tasks created']],r:'One contract, one invoice, three tasks. Never two of anything.'},
+'marcomms-request-agent':{k:'Request to the comms team',v:'"We need a LinkedIn post about the new office."',s:[['Intake','The request is logged.','Received'],['Ask for what is missing','The brief has no date and no audience, so the agent asks.','Brief complete'],['First draft','The agent writes a draft.','Drafted'],['Brand rules','The draft is checked against the brand rules and one phrase is flagged and fixed.','Brand check passed'],['Named approver','The draft goes to a named person for sign-off.','Waiting for approval'],['Log','Approved. Every step is in the audit trail.','Approved']],r:'A request went from a one-line ask to an approved draft with a record of who signed it off.'},
+'brand-world-agents':{k:'Brief for a brand team',v:'Find an idea for the autumn campaign',s:[['Router','The router looks at what has been done and picks the next skill from the skills library.','Skill chosen'],['Insight','An agent finds an insight from the knowledge base.','Insight found'],['Ideas','Another agent develops ideas from it.','Ideas drafted'],['Brand check','A gate checks the work against the brand rules. Gates always come first when one is due.','Brand check passed'],['Human approval','A person approves before the brief is written.','Waiting for approval'],['Brief and trace','The brief is written, and every decision is in a trace file so you can see why each step ran.','Brief written']],r:'A strategy process run by agents with clear jobs, and a way to check their work.'},
+'reporting-exception-triage':{k:'New rejection',v:'A transaction report rejected by the regulator\'s system',s:[['Known or new?','The rejection is compared with the known issues.','Matched to a known issue'],['Find the impact','SQL finds every other transaction that issue touches.','Impact found'],['Collect evidence','The evidence for each one is gathered in one place.','Evidence collected'],['Recommend a fix','A fix is recommended for the known issue.','Fix recommended'],['Unresolved goes to a person','Anything that matches nothing known is queued for a person.','Queued for review']],r:'One rejection became a sized problem with evidence and a recommended fix.'},
+'contact-intent-router':{k:'Customer message',v:'"My card hasn\'t arrived yet and it\'s been two weeks."',s:[['Classify','The classifier picks one of 77 banking intents and gives a confidence.','Intent: card arrival'],['Sensitive?','Sensitive intents always go to a person. This one is not sensitive.','Not sensitive'],['Confident enough?','Confidence is above the threshold, so a bot may answer.','Bot can answer'],['Reply','The reply is written from a template.','Reply written'],['Speak it','The reply is also turned into speech.','Reply sent']],r:'Routine messages are answered at once. Sensitive or unclear ones reach a person.'},
+'demand-forecast-anomaly':{k:'Daily contact history',v:'Two years of daily contact volumes',s:[['Learn the pattern','The model learns the weekly rhythm and the trend.','Pattern learned'],['Forecast','It forecasts the next fortnight, day by day.','Forecast made'],['Add a range','Each day gets a range it should fall inside.','Ranges set'],['Check yesterday','Yesterday\'s real number is compared with its range.','Outside the range'],['Flag it','Yesterday is flagged as unusual, and the report is rebuilt.','Flagged']],r:'Two answers every morning: what to expect next, and whether yesterday was normal.'},
+'navigator-assist':{k:'Online request to a GP practice',v:'"I need a repeat prescription for my inhaler."',s:[['Arrives','The request lands in the care navigator\'s queue.','Received'],['First sort','The AI suggests where it should go and shows why.','Suggested: pharmacy team'],['Navigator checks','The navigator reads the suggestion. They can accept or change it.','Waiting for the navigator'],['Confirm','The navigator confirms.','Confirmed'],['Routed','The request goes to the right team.','Routed']],r:'The queue clears faster, and a person still confirms every routing decision.'},
+'member-services-ai-roadmap':{k:'Nine candidate use cases',v:'Ideas for AI at a membership body with 30,000 members',s:[['Score','Each use case is scored in code on value and effort.','Scored'],['Rank','The nine are ranked.','Ranked'],['Pick three','The top three go forward.','Top three chosen'],['Write the backlog','Each one is broken into user stories with acceptance criteria.','Backlog written'],['Plan the sprints','The stories are planned into four two-week sprints.','Sprints planned']],r:'A one-year roadmap you can defend, because the ranking is in code.'},
+'ai-onboarding-strategy-pack':{k:'A customer opens an account',v:'A new customer applying to a UK retail bank',s:[['Today','The customer uploads documents and waits. Staff check them by hand.','Current process'],['AI helps the customer','AI guides honest customers through the checks and catches a blurred photo before it is submitted.','Customer helped'],['AI helps staff','Staff see the evidence summarised and decide faster.','Staff helped'],['The line','AI never refuses anyone. A refusal is always a person\'s decision.','Person decides'],['The plan','An opportunity map and an operating model set out what to do first.','Plan set out']],r:'A point of view a bank could act on, with the limits stated.'},
+'cra-calculation-engine':{k:'Risk assessment request',v:'Meridian Freight Ltd, private company, wants international payments',s:[['Receive','An analyst fills in the customer on a Power Apps screen, which calls the engine through a custom connector.','Received'],['Validate','Every field is checked. If several are wrong, all of them are reported at once.','Valid'],['Score each factor','Five factors are scored and weighted, using the methodology file.','Score: 51.5'],['Apply overrides','Overrides can raise a rating and never lower one. None apply here.','No overrides'],['Rate','The score lands in a band, which sets the due diligence level and the review period.','Rating: medium'],['Record','The rating, the full breakdown and the methodology version are saved as the audit record.','Saved']],r:'A rating anyone can check line by line, and the same answer whether it came from the screen or the batch run.'},
+'account-research-agent':{k:'Target account',v:'Example Ltd, example.com',s:[['Read public pages','The tool reads a handful of the company\'s public web pages.','Pages read'],['Find hiring signals','It pulls out signs the company is hiring.','Signals found'],['Score the account','The signals are scored.','Scored'],['Write the brief','It writes an account brief.','Brief written'],['Draft outreach','It drafts a first message for a person to edit and send.','Draft ready']],r:'A scored brief and a draft message, from public pages only.'}
+  };
+
+  var A={
+'kyc-compliance-agent-langgraph':['The reviewer rejects it',4,[['Stop for a person','The agent pauses. The reviewer rejects the memo and writes why: the source of funds is not evidenced.','Rejected with comments'],['Back to drafting','The agent redrafts using the reviewer\'s comments and asks for approval again.','Redrafted'],['Second review','Nothing is finalised until a person says yes.','Waiting for approval']],'A rejection is part of the design. The agent cannot finalise on its own.'],
+'rag-eval-service':['A question the guidance does not cover',2,[['Nothing good enough','The passages found do not answer the question.','No support found'],['It declines','The service says it cannot answer from its sources. It does not guess.','Declined']],'No answer is better than a made-up one, and the evaluation measures both.'],
+'llm-gateway':['The client has spent its budget',3,[['Hold the budget','The estimated cost does not fit in what is left of today\'s budget.','Budget exhausted'],['Refuse cleanly','The gateway returns a 402 with a clear message. No provider is called, so nothing is spent.','402 returned']],'One team cannot run up the bill for everyone else.'],
+'hr-onboarding-automation':['A record with a mistake in it',1,[['Validate','The start date is in the past and the manager email is missing. The record stops here with both reasons listed.','Rejected at validation'],['Nothing is drafted','No email is written and no approval is requested for a bad record.','Stopped']],'Bad data is caught before the model or the manager ever sees it.'],
+'document-intake-automation':['A clean document',3,[['Uncertain?','Every field is confident, so no person is needed.','Auto-approved'],['Audit trail','The decision is written to the audit trail, marked as made by the system.','Logged']],'People only spend time on the documents that need them.'],
+'exhibitor-onboarding-sync':['A forged request',0,[['Check the signature','The signature does not match. The request is rejected before anything else runs.','Rejected'],['Nothing is created','No invoice, no tasks. The attempt is logged.','Logged']],'Only the real CRM can create invoices.'],
+'contact-intent-router':['A sensitive message',0,[['Classify','"Someone has taken money out of my account." The classifier reads this as a fraud report.','Intent: possible fraud'],['Sensitive?','Sensitive intents always go to a person, however confident the classifier is.','Sensitive'],['Hand over','The message goes to a person with the intent attached.','Sent to a person']],'A bot never handles the messages that need a human.'],
+'demand-forecast-anomaly':['A normal day',3,[['Check yesterday','Yesterday\'s real number is inside its range.','Inside the range'],['No flag','Nothing is raised. The report is rebuilt with the new day added.','Normal']],'It stays quiet on normal days, so a flag means something.'],
+'navigator-assist':['The navigator disagrees',2,[['Navigator checks','The navigator reads the request and spots a symptom the suggestion missed.','Waiting for the navigator'],['Change the route','They change it to a same-day clinician call.','Changed by the navigator'],['Routed','The request goes where the person decided.','Routed']],'The AI suggests. The navigator decides.'],
+'marcomms-request-agent':['The approver says no',4,[['Named approver','The approver rejects the draft: the date is wrong.','Rejected'],['Revise','The agent revises and sends it back for sign-off.','Waiting for approval'],['Log','The rejection, the reason and the revision are all in the audit trail.','Logged']],'Nothing goes out without a named person saying yes.'],
+'power-platform-alm-starter':['The solution checker finds a problem',2,[['Pack and check','The solution checker finds a critical issue in the flow.','Check failed'],['Pipeline stops','Nothing is imported to test or production. The pull request shows what to fix.','Stopped']],'A broken change cannot reach test, let alone production.'],
+'cra-calculation-engine':['The customer is a politically exposed person',3,[['Apply overrides','The customer is flagged as a politically exposed person. That sets a floor of high, whatever the score.','Override applied'],['Rate','The score is still 51.5, but the rating is high.','Rating: high'],['Record','The override and its reason are saved with the breakdown.','Saved']],'The score alone would have said medium. The override made it high, and the record shows why.'],
+'ai-governance-pack':['A high-risk use case',1,[['Score it','An assistant that recommends an outcome on each complaint, sent to clients with no review.','Scored'],['Assign a tier','Two high-risk rules fire, so the tier is high.','Risk tier: high'],['List the controls','A high tier needs all 18 controls, including a full data protection impact assessment and senior sign-off.','Controls listed'],['Decision','It can only run as a pilot with every control in place.','Pilot with full controls']],'Higher risk means more controls, and the pack lists exactly which.']
+  };
+  Object.keys(A).forEach(function(k){var a=A[k];D[k].alt={l:a[0],from:a[1],s:a[2],r:a[3]};});
+  var dlg=document.getElementById('demo'),$=function(i){return document.getElementById(i);},timers=[],cur=null,STEP=3700;
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var V={
+'kyc-compliance-agent-langgraph':{s:[
+ {t:'form',title:'Onboarding case KYC-0412',rows:[['Company','Harbour Lane Trading Ltd'],['Type','Private company'],['Wants','International payments'],['Documents','Certificate of incorporation, director ID']]},
+ {t:'tool',title:'Agent is researching',rows:[['company_register("Harbour Lane Trading Ltd")','Active, incorporated 2019, 2 directors'],['sanctions_check(directors)','No match'],['adverse_media("Harbour Lane Trading")','1 article found, 2021, supplier dispute']]},
+ {t:'kv',title:'Risk rules',rows:[['Jurisdiction: UK','Low','ok'],['Product: international payments','Higher','low'],['Adverse media: 1 article','Review','low'],['Overall rating','Medium']]},
+ {t:'text',title:'Compliance memo, draft 1',rows:['Harbour Lane Trading Ltd is an active UK private company with two directors. Neither appears on the sanctions list.','One adverse media article from 2021 concerns a supplier dispute and is not linked to financial crime.','Recommended rating: medium. Standard due diligence, with a 24-month review.']},
+ {t:'text',title:'Reviewer\'s screen',rows:['The agent has stopped. It cannot finalise this case on its own.'],ap:{q:'You are the reviewer. What do you do?',yes:'Approve the memo',no:'Send it back'}},
+ {t:'list',title:'Case closed',rows:['Memo saved to the case file','Rating recorded: medium','Every tool call and the approval are in the trail']}],
+ a:[{t:'msg',title:'Reviewer\'s comments',rows:[['Reviewer','Rejected. The source of funds is not evidenced. Add it before I sign this.']]},
+ {t:'text',title:'Compliance memo, draft 2',rows:['Source of funds: trading income, supported by the last two years of filed accounts.','Recommended rating: medium. Standard due diligence, with a 24-month review.']},
+ {t:'text',title:'Reviewer\'s screen',rows:['Draft 2 is waiting. Nothing is finalised until a person says yes.']}]},
+'document-intake-automation':{s:[
+ {t:'msg',title:'Inbox',rows:[['accounts@northfield-supplies.example','Invoice INV-2291 attached. Payment terms 30 days.']]},
+ {t:'doc',title:'INV-2291.pdf',rows:[['Supplier','Northfield Supplies Ltd','hl'],['Invoice number','INV-2291','hl'],['Date','14 November','hl'],['Net','£1,840.00','hl'],['VAT','£368.00','hl'],['Total','£2,208.00','hl']]},
+ {t:'kv',title:'Checks',rows:[['Net + VAT = Total','Yes','ok'],['Invoice number format','Valid','ok'],['Supplier on the approved list','Yes','ok'],['Purchase order number','Hard to read','low']]},
+ {t:'kv',title:'Waiting for a person',rows:[['Purchase order number','PO-77?1','low']],ap:{q:'One field is uncertain. You are the approver.',yes:'Confirm it as PO-7781',no:'Send it back to the supplier',rej:'Sent back to the supplier with the reason. Nothing is posted to finance.'}},
+ {t:'list',title:'Approved',rows:['Purchase order confirmed as PO-7781 by a person','Invoice passed to finance']},
+ {t:'list',title:'Audit trail',rows:['Received by email','Six fields extracted by the service','Three checks passed, one flagged','Field confirmed by a person','Passed to finance']}],
+ a:[{t:'kv',title:'Checks',rows:[['All six fields','Confident','ok'],['Purchase order number','PO-7781','ok']]},{t:'list',title:'Audit trail',rows:['Received by email','Six fields extracted','All checks passed','Approved by the system, no person needed']}]},
+'hr-onboarding-automation':{s:[
+ {t:'form',title:'New starter form, Fernhollow Ltd',rows:[['Name','Amara Okafor'],['Role','Operations Analyst'],['Start date','Monday 12 January'],['Manager','d.reyes@fernhollow.example'],['Laptop','Yes']]},
+ {t:'kv',title:'Validation',rows:[['Start date is in the future','Yes','ok'],['Manager email present','Yes','ok'],['Name tidied','Amara Okafor','ok']]},
+ {t:'text',title:'Welcome email, drafted by the model',rows:['Hi Amara, welcome to Fernhollow. Your first day is Monday 12 January.','Your manager, D. Reyes, will meet you at 9:30. Your laptop will be ready at the front desk.']},
+ {t:'kv',title:'Email guard',rows:[['Start date matches the record','Yes','ok'],['Manager name matches the record','Yes','ok'],['No promises the record does not support','Yes','ok']]},
+ {t:'text',title:'Manager\'s approval request',rows:['A welcome email and a first-week checklist are ready for Amara Okafor.'],ap:{q:'You are the manager.',yes:'Approve and send',no:'Reject',rej:'Rejected by the manager. Nothing is sent, and the rejection is logged.'}},
+ {t:'list',title:'Done',rows:['Welcome email sent','First-week checklist created','Row written to the onboarding log']}],
+ a:[{t:'kv',title:'Validation',rows:[['Start date','3 March last year','low'],['Manager email','Missing','low']]},{t:'list',title:'Stopped',rows:['No email drafted','No approval requested','Both reasons written to the log']}]},
+'exhibitor-onboarding-sync':{s:[
+ {t:'tool',title:'Incoming webhook',rows:[['POST /webhooks/crm  event: contract.signed','Exhibitor: Brightwell Labs, stand C14'],['X-Signature: sha256=9f2c…','Signature matches, sent 4 seconds ago']]},
+ {t:'kv',title:'Payload check',rows:[['Exhibitor name','Brightwell Labs','ok'],['Stand','C14','ok'],['Contract value','£6,400','ok']]},
+ {t:'tool',title:'Duplicate delivery',rows:[['Same event arrives again','Already processed. Ignored.']]},
+ {t:'list',title:'Finance',rows:['Invoice created for Brightwell Labs, £6,400','First attempt timed out, retried with the same key','Still one invoice']},
+ {t:'list',title:'Customer success',rows:['Task: send the exhibitor manual','Task: collect stand graphics','Task: book the onboarding call']}],
+ a:[{t:'tool',title:'Incoming webhook',rows:[['POST /webhooks/crm  event: contract.signed','Exhibitor: Brightwell Labs, stand C14'],['X-Signature: sha256=0000…','Signature does not match']]},{t:'list',title:'Rejected',rows:['401 returned','No invoice, no tasks','Attempt logged']}]},
+'marcomms-request-agent':{s:[
+ {t:'msg',title:'New request',rows:[['Priya, Facilities','We need a LinkedIn post about the new office.']]},
+ {t:'msg',title:'Agent asks for what is missing',rows:[['Agent','When does the office open, and who is the post for?'],['Priya, Facilities','It opens on 3 February. It is for clients and people we want to hire.']]},
+ {t:'text',title:'First draft',rows:['We are opening our new Manchester office on 3 February. It is the best office in the North.','Come and see us.']},
+ {t:'kv',title:'Brand rules',rows:[['No unprovable claims','"the best office in the North"','low'],['Fixed','"our new home in the North"','ok'],['Tone and length','Within the rules','ok']]},
+ {t:'text',title:'Sign-off request to the Head of Communications',rows:['We are opening our new Manchester office on 3 February, our new home in the North. Come and see us.'],ap:{q:'You are the named approver.',yes:'Approve',no:'Reject'}},
+ {t:'list',title:'Audit trail',rows:['Request logged','Two questions asked and answered','Draft written','One brand rule flagged and fixed','Approved by the Head of Communications']}],
+ a:[{t:'msg',title:'Approver\'s reply',rows:[['Head of Communications','Rejected. The opening date has moved to 10 February.']]},{t:'text',title:'Revised draft',rows:['We are opening our new Manchester office on 10 February, our new home in the North. Come and see us.']},{t:'list',title:'Audit trail',rows:['Rejected with a reason','Draft revised','Sent back for sign-off']}]},
+'contact-intent-router':{s:[
+ {t:'msg',title:'Customer message',rows:[['Customer','My card hasn\'t arrived yet and it\'s been two weeks.']]},
+ {t:'kv',title:'Classifier',rows:[['card_arrival','Most likely','ok'],['lost_or_stolen_card','Less likely'],['card_delivery_estimate','Less likely']]},
+ {t:'kv',title:'Routing rules',rows:[['Sensitive intent?','No','ok'],['Confident enough?','Yes','ok'],['Decision','A bot can answer']]},
+ {t:'msg',title:'Reply',rows:[['Bot','Cards usually arrive within 10 working days. Yours is overdue, so I have ordered a replacement and cancelled the first one.']]},
+ {t:'list',title:'Sent',rows:['Reply sent as text','Reply also produced as speech']}],
+ a:[{t:'msg',title:'Customer message',rows:[['Customer','Someone has taken money out of my account.']]},{t:'kv',title:'Routing rules',rows:[['Intent','Possible fraud','low'],['Sensitive intent?','Yes','low'],['Decision','A person must answer']]},{t:'list',title:'Handed over',rows:['Sent to the fraud team with the intent attached','No automated reply']}]},
+'rag-eval-service':{s:[
+ {t:'msg',title:'Question',rows:[['Tenant','Can my landlord put the rent up in the middle of a fixed term?']]},
+ {t:'tool',title:'Two searches, one ranking',rows:[['Search by meaning','5 passages'],['Search by keywords','5 passages'],['Merged','Top 4 kept']]},
+ {t:'text',title:'Answer, from the passages only',rows:['Only if your tenancy agreement has a rent review clause, or you agree to the increase. [1]','Without either, the rent stays the same until the fixed term ends. [2]']},
+ {t:'kv',title:'Output check',rows:[['Every claim has a source','Yes','ok'],['System prompt leaked','No','ok']]},
+ {t:'list',title:'Sources shown to the user',rows:['[1] Guidance on rent increases during a tenancy','[2] Guidance on fixed-term tenancies']}],
+ a:[{t:'tool',title:'Two searches, one ranking',rows:[['"Can I claim my rent as a business expense?"','Nothing in the guidance covers tax']]},{t:'msg',title:'Reply',rows:[['Service','I can\'t answer that from the renting guidance I have. It doesn\'t cover tax.']]}]},
+'llm-gateway':{s:[
+ {t:'tool',title:'Request',rows:[['POST /v1/chat  {tier: "smart"}','X-API-Key: team-claims']]},
+ {t:'kv',title:'Rate limit',rows:[['Calls this minute','12 of 60','ok']]},
+ {t:'kv',title:'Cache',rows:[['Seen this exact question before?','No']]},
+ {t:'kv',title:'Daily budget for team-claims',rows:[['Spent today','£3.10 of £5.00','ok'],['Held for this call','£0.04','ok']]},
+ {t:'tool',title:'Providers for the smart tier',rows:[['Provider A','Down. Skipped.'],['Provider B','Answered']]},
+ {t:'kv',title:'Priced and logged',rows:[['Actual cost','£0.03','ok'],['Charged to','team-claims','ok'],['Hold released','£0.01','ok']]}],
+ a:[{t:'kv',title:'Daily budget for team-claims',rows:[['Spent today','£4.99 of £5.00','low'],['Needed for this call','£0.04','low']]},{t:'tool',title:'Response',rows:[['402','Daily budget reached. No provider was called.']]}]},
+'navigator-assist':{s:[
+ {t:'msg',title:'Online request',rows:[['Patient','I need a repeat prescription for my inhaler. I\'ve also been more breathless this week.']]},
+ {t:'kv',title:'AI first sort',rows:[['Suggested route','Pharmacy team'],['Why','Repeat prescription request']]},
+ {t:'text',title:'Care navigator\'s screen',rows:['Suggested route: pharmacy team. The request also mentions being more breathless this week.'],ap:{q:'You are the care navigator.',yes:'Accept the suggestion',no:'Change the route'}},
+ {t:'list',title:'Confirmed',rows:['Route confirmed by the navigator']},
+ {t:'list',title:'Routed',rows:['Sent to the pharmacy team','Navigator\'s decision recorded']}],
+ a:[{t:'text',title:'Care navigator\'s screen',rows:['The navigator spots the new symptom the suggestion missed.']},{t:'kv',title:'Route changed',rows:[['From','Pharmacy team'],['To','Same-day clinician call','ok']]},{t:'list',title:'Routed',rows:['Sent to the duty clinician','The change is recorded, so the first sort can be checked later']}]},
+'account-research-agent':{s:[
+ {t:'tool',title:'Reading public pages',rows:[['example.com/careers','Read'],['example.com/about','Read'],['example.com/blog','Read']]},
+ {t:'list',title:'Hiring signals',rows:['14 open roles on the careers page','Two of them are in recruitment','A blog post about doubling the team']},
+ {t:'kv',title:'Account score',rows:[['Hiring volume','High','ok'],['Has a recruitment team','Yes','ok'],['Fit','Strong','ok']]},
+ {t:'text',title:'Account brief',rows:['Example Ltd is hiring across engineering and sales, with a small recruitment team carrying 14 open roles.']},
+ {t:'text',title:'Draft outreach, for a person to edit',rows:['Hi, I saw you have 14 roles open with a team of two recruiters. Worth a quick chat about how you are handling interviews?']}]},
+'ai-governance-pack':{s:[
+ {t:'form',title:'Use case UC-04',rows:[['What','Assistant that drafts replies to client complaints'],['Who uses it','Client services team'],['Data','Client names and complaint details'],['Decides anything?','No. A person sends every reply.']]},
+ {t:'kv',title:'Scoring rules',rows:[['Uses personal data','Yes','low'],['Output reaches clients after human review','Yes','low'],['Makes decisions about people','No','ok']]},
+ {t:'kv',title:'Tier',rows:[['Risk tier','Medium']]},
+ {t:'list',title:'Controls needed before go-live',rows:['Named business owner','Data protection screening completed and filed','Evaluation set with an agreed pass mark','Named human reviews output before it reaches a client','11 controls in all']},
+ {t:'list',title:'Register rebuilt',rows:['Nine use cases scored','Summary and chart regenerated']}],
+ a:[{t:'kv',title:'Scoring rules',rows:[['Uses personal data','Yes','low'],['Recommends an outcome for a person','Yes','low'],['Output reaches clients with no human review','Yes','low']]},{t:'kv',title:'Tier',rows:[['Risk tier','High','low']]},{t:'list',title:'Controls needed before go-live',rows:['Everything in the medium tier','Full data protection impact assessment','Sign-off by compliance and a senior manager','Live monitoring with an off switch','Pilot with a small group first']},{t:'text',title:'Decision',rows:['Pilot with full controls: high value and buildable, but high risk.']}]},
+'cra-calculation-engine':{s:[
+ {t:'form',title:'Power Apps: new risk assessment',rows:[['Customer','Meridian Freight Ltd'],['Country risk','Medium'],['Customer type','Private company'],['Product','International payments'],['How they joined','Online, identity verified'],['Expected monthly turnover','£60,000']]},
+ {t:'kv',title:'Validation',rows:[['All required fields present','Yes','ok'],['Screening questions answered, not left blank','Yes','ok'],['Values are ones the methodology knows','Yes','ok'],['Turnover is a number of 0 or more','Yes','ok']]},
+ {t:'kv',title:'Weighted score',rows:[['Jurisdiction, 30% of 45','13.5'],['Customer type, 20% of 45','9.0'],['Product, 20% of 75','15.0'],['Channel, 10% of 30','3.0'],['Turnover, 20% of 55','11.0'],['Total','51.5 of 100']]},
+ {t:'kv',title:'Overrides',rows:[['Politically exposed person','No','ok'],['Sanctions match','No','ok'],['Adverse media','No','ok']]},
+ {t:'kv',title:'Rating',rows:[['Band for 51.5','Medium'],['Due diligence','Standard'],['Next review','24 months']]},
+ {t:'list',title:'Audit record',rows:['Rating: medium, score 51.5','Five factor contributions saved','Methodology version 1.0.0']}],
+ a:[{t:'kv',title:'Overrides',rows:[['Politically exposed person','Yes: at least high','low'],['Sanctions match','No','ok'],['Adverse media','No','ok']]},
+ {t:'kv',title:'Rating',rows:[['Score','51.5 of 100'],['Rating after override','High','low'],['Due diligence','Enhanced'],['Next review','12 months']]},
+ {t:'list',title:'Audit record',rows:['Rating: high, score 51.5','Override recorded: politically exposed person','Methodology version 1.0.0']}]},
+'reporting-exception-triage':{s:[
+ {t:'tool',title:'New rejection',rows:[['Transaction TX-88213','Rejected: counterparty identifier is invalid'],['Compare with known issues','Matches known issue KI-07, expired identifiers']]},
+ {t:'tool',title:'How many others?',rows:[['SELECT … WHERE counterparty_id = …','41 transactions share this identifier']]},
+ {t:'list',title:'Evidence',rows:['The identifier lapsed on a known date','All 41 transactions are after that date','None before it are affected']},
+ {t:'text',title:'Recommended fix',rows:['Renew the counterparty identifier, then resubmit the 41 transactions in one batch.']},
+ {t:'list',title:'Queue for a person',rows:['2 other rejections match no known issue','Sent to an analyst with the evidence attached']}]}
+  };
+  function clear(){timers.forEach(clearTimeout);timers=[];}
+  function chip(t){var c=$('demo-chip');c.textContent=t;c.classList.add('pop');setTimeout(function(){c.classList.remove('pop');},260);}
+  var useAlt=false;
+  function view(name){var b=D[name],v=V[name]||{},bs=b.s.map(function(s,i){return s.concat([(v.s||[])[i]]);});if(!useAlt||!b.alt)return {k:b.k,v:b.v,s:bs,r:b.r};
+    return {k:b.k,v:b.v,s:bs.slice(0,b.alt.from).concat(b.alt.s.map(function(s,i){return s.concat([(v.a||[])[i]]);})),r:b.alt.r};}
+  function row(t,r){var e=document.createElement('div');e.className='r';
+    function add(tag,txt,cls){var x=document.createElement(tag);x.textContent=txt;if(cls)x.className=cls;e.appendChild(x);return x;}
+    if(t==='tool'){e.className+=' tl';add('code',r[0]);add('span',r[1]);}
+    else if(t==='list'){e.className+=' li';add('i','');add('span',r);}
+    else if(t==='text'){e.className+=' tx';add('span',r);}
+    else if(t==='msg'){e.className+=' mg';add('small',r[0]);add('span',r[1]);}
+    else{e.className+=' kv'+(r[2]==='hl'?' hl':'');add('span',r[0]);add('b',r[1]);if(r[2]==='ok')add('em','OK','ok');if(r[2]==='low')add('em','Check','low');}
+    return e;}
+  function draw(step,instant,onAp){var st=$('demo-stage'),vis=step[3]||{t:'text',title:step[0],rows:[step[1]]};st.textContent='';st.className='stage '+vis.t;
+    var h=document.createElement('div');h.className='sh';h.textContent=vis.title;st.appendChild(h);var body=document.createElement('div');body.className='sb';st.appendChild(body);
+    vis.rows.forEach(function(r,i){var e=row(vis.t,r);body.appendChild(e);if(instant)e.classList.add('in');else timers.push(setTimeout(function(){e.classList.add('in');},180+i*(vis.rows.length>4?330:430)));});
+    if(vis.ap){var a=document.createElement('div');a.className='ap r';var q=document.createElement('p');q.textContent=vis.ap.q;a.appendChild(q);
+      [['yes',vis.ap.yes],['no',vis.ap.no]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[1];b.className=o[0];b.addEventListener('click',function(){onAp&&onAp(o[0]==='yes',vis.ap);});a.appendChild(b);});
+      body.appendChild(a);if(instant)a.classList.add('in');else timers.push(setTimeout(function(){a.classList.add('in');},180+vis.rows.length*430));}
+  }
+  function mark(i,d){[].forEach.call($('demo-steps').children,function(li,j){li.className=j<i?'done':j===i?'on':'';});$('demo-chip').textContent=d.s[i][2];var b=$('demo-bar');b.style.transition='width .3s';b.style.width=((i+1)/d.s.length*100)+'%';}
+  function decide(name,i,yes,ap){clear();var d=view(name);
+    if(yes){chip(ap.yes);timers.push(setTimeout(function(){run(name,i+1);},700));return;}
+    if(D[name].alt&&D[name].alt.from===i&&!useAlt){useAlt=true;build(name);run(name,i);return;}
+    chip(ap.no);var res=$('demo-res');res.innerHTML='<b>Stopped.</b> ';res.appendChild(document.createTextNode(ap.rej||'Sent back. Nothing goes further until a person approves.'));res.classList.add('in');}
+  function jump(name,i){clear();var d=view(name);mark(i,d);$('demo-item').classList.add('in');draw(d.s[i],true,function(y,ap){decide(name,i,y,ap);});$('demo-res').classList.toggle('in',i===d.s.length-1);}
+  function finish(d){clear();[].forEach.call($('demo-steps').children,function(li){li.className='done';});$('demo-item').classList.add('in');$('demo-chip').textContent=d.s[d.s.length-1][2];draw(d.s[d.s.length-1],true);$('demo-res').classList.add('in');var b=$('demo-bar');b.style.transition='none';b.style.width='100%';}
+  function build(name){var d=view(name);
+    $('demo-t').textContent=name;$('demo-s').textContent='An example, start to finish. About '+Math.round((d.s.length*STEP+2000)/1000)+' seconds.';
+    $('demo-k').textContent=d.k;$('demo-v').textContent=d.v;
+    var sc=$('demo-scn');sc.textContent='';if(D[name].alt){[['The usual path',false],[D[name].alt.l,true]].forEach(function(o){var b=document.createElement('button');b.type='button';b.textContent=o[0];b.setAttribute('aria-pressed',String(useAlt===o[1]));b.addEventListener('click',function(){useAlt=o[1];play(name);});sc.appendChild(b);});}
+    var ol=$('demo-steps');ol.textContent='';
+    d.s.forEach(function(s,i){var li=document.createElement('li'),dot=document.createElement('i'),b=document.createElement('b');dot.className='dot';b.textContent=s[0];li.appendChild(dot);li.appendChild(b);li.tabIndex=0;li.title=s[1];li.addEventListener('click',function(){jump(name,i);});li.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();jump(name,i);}});ol.appendChild(li);});
+    var res=$('demo-res');res.classList.remove('in');res.innerHTML='<b>Result.</b> ';res.appendChild(document.createTextNode(d.r));return d;}
+  function run(name,from){var d=view(name),ol=$('demo-steps'),stop=-1;
+    for(var k=from;k<d.s.length;k++){if(d.s[k][3]&&d.s[k][3].ap){stop=k;break;}}
+    var last=stop<0?d.s.length-1:stop;
+    for(var i=from;i<=last;i++){(function(i){timers.push(setTimeout(function(){mark(i,d);chip(d.s[i][2]);draw(d.s[i],false,function(y,ap){decide(name,i,y,ap);});},(i-from)*STEP));})(i);}
+    if(stop<0)timers.push(setTimeout(function(){ol.lastChild.className='done';$('demo-res').classList.add('in');},(last-from+1)*STEP));}
+  function play(name){cur=name;clear();mode('demo');var d=build(name);
+    $('demo-chip').textContent='Waiting';var item=$('demo-item');item.classList.remove('in');var bar=$('demo-bar');bar.style.transition='none';bar.style.width='0';$('demo-stage').textContent='';
+    document.querySelector('.dbody').scrollTop=0;
+    if(reduce){finish(d);return;}
+    timers.push(setTimeout(function(){item.classList.add('in');},120));
+    timers.push(setTimeout(function(){run(name,0);},800));}
+  var T={"azure-ai-foundry-starter":{"p":45,"s":0,"f":0,"g":[["api",["healthz","triage returns typed response","follow up uses the same session","unknown session is 404","validation errors are 422","rate limit returns 429 with retry after","rate limit keys on last forwarded address","invalid model output is 502"]],["eval",["twenty cases with expected labels","percentile nearest rank","grounding counts only retrieved citations","cost estimate uses both rates","failed request scores as failure","offline run end to end"]],["models",["valid decision parses","out of range values are rejected","empty reasons are rejected","more than five reasons are rejected","blank action is rejected","sources are normalised and deduplicated","request limits"]],["sessions",["sessions expire after ttl","least recently used session is evicted at capacity","rate limiter allows n per minute then blocks","rate limiter off when zero"]],["tools",["policy data is well formed","asset data is well formed","search ranks the most specific policy first","search returns at most three","lookup policy with no match returns empty list","lookup asset is case insensitive","lookup unknown asset returns error and is not logged","source log records each retrieved id once","tools work without a source log"]],["workflow",["stub workflow passes first time","revise then pass sends back once","second rejection stops the loop","reviewer sees cited policy text and asset","unknown citation is not given to the reviewer","stub reviewer sends back a decision without a policy","invalid triage output raises","session memory carries the asset tag into a follow up","separate sessions do not share history"]]]},"cra-calculation-engine":{"p":47,"s":0,"f":0,"g":[["api",["assess returns same result as library","assess rejects invalid record with details","assess rejects non json and non object","batch route reports failures per row","batch route reports entries that are not objects","batch route rejects empty and oversized","methodology route","api and file batch agree on every sample customer"]],["engine",["lowest inputs give hand calculated score","highest inputs give hand calculated score","contributions sum to score","turnover band boundaries","rating threshold is inclusive","pep lifts a low score to high","sanctions hit is prohibited and declined","prohibited jurisdiction overrides weighted score","override never lowers a rating","adverse media sets a floor of medium","inputs are normalised","all validation errors are reported together","blank screening field is rejected","missing screening field is rejected","blank customer id is rejected","null customer id is reported as blank in a batch","negative turnover is rejected","same input same output","result carries methodology version","weights must sum to one","batch keeps going past bad rows"]]]},"account-research-agent":{"p":53,"s":0,"f":0,"g":[["fetch",["disallowed url is never requested","unreadable robots means no fetch","snapshot finds careers and board","stored pages drop scripts but keep text and links","ashby board stored as json and still parses"]],["llm writer",["request uses sonnet and no temperature","passing llm draft kept failing one replaced","no refusal fallback in request","declined request is logged and skipped"]],["picks",["pick files match current qa","picks keep placeholder and cite real signals"]],["qa",["good draft passes","template drafts all pass","fails over word limit","exactly 90 words fails","linkedin limit is 60","fails generic","fails when fact not in opening","fails unsupported claims","fails citing missing signal","funding claim needs funding news","supported round passes","fails style"]],["research",["detect ats from careers links","readable ats preferred","open roles teams locations","recent and recruiting","growth news is verbatim dated and filtered","robots skip is noted","helpers","greenhouse nested departments use top level","customer stories are not company news","date only from sentence or nearby label","sentences about people are dropped"]],["safety",["no sending code","no linkedin fetching","buyer roles are titles only"]],["sample output",["twenty accounts","every written draft passes qa","every account with signals gets four drafts","ranked and graded","committed sample output matches pipeline","committed claude drafts pass qa offline"]],["score",["fixture scores with reasons","unknown roles scores zero","rubric doc matches code"]]]},"ai-governance-pack":{"p":65,"s":0,"f":0,"g":[["documents",["every id a document mentions exists","new documents are tied to the controls","documents use no em dashes","readme lists every framework document and the dpia","standards map covers the new documents","dpia carries the register facts for uc05","dpia has a measure for every risk","dpia applies its own scales consistently","dpia risks match the risk register","dpia only relies on controls uc05 must have","dpia needs ico consultation only for residual high risk","dpia follows the ico steps and says it is invented","every supplier question has a blocking rule at every tier","supplier rules never get more lenient as the tier rises","every monitoring check has an owner named in the lifecycle","monitoring covers the live controls and the lifecycle stages"]],["score",["nothing risky is low","each risk rule","vendor only matters when the data is personal or client facing","highest rule wins and value cannot buy it down","value bands at their edges","feasibility is the sum","decision thresholds","controls are cumulative","bad input is rejected with the use case named","worked register decisions","same idea with a human deciding is allowed","risk register is consistent with the assessments","docs list every control and every rule","chart has a mark and a label for every use case"]]]},"brand-world-agents":{"p":139,"s":0,"f":0,"g":[["agents",["trends ranked and cited","seed trend is selected","concepts three distinct routes with valid proofs","synthetic test is labelled and complete","brief and matrix","stub model is deterministic"]],["brand check",["clean copy passes","hype and claims blocked","em dash blocked","exclamation only blocked in headlines","american spelling blocked","unlisted percentage blocked listed allowed","term match respects word boundaries","check walks nested models and skips citations","sanitise fixes what check blocks"]],["claims",["every hook names a real proof point or none","tone lines make no numeric claim","knowledge and templates avoid unsupported claims","judge sees synthetic test"]],["cli and docs",["cli run writes markdown","cli without approval does not write brief","docs follow house style","readme says brand is fictional"]],["content engine",["panel is synthetic and sized","nearest segment recovers obvious profiles","grouping shares sum to one","content engine end to end"]],["eval",["at least twenty cases with unique ids","scores in range","on brand check catches injected violation","grounded check catches invented citation","distinct check catches duplicates","baseline gate flags drops","agreement metrics"]],["knowledge",["loads all knowledge files","four segments have centroids and hooks","markdown is chunked by heading","search returns sources and is deterministic","search prefix filters","hybrid dense part matches word variants","proof points loaded"]],["llm",["stub forced even with key","live model chosen with key","live call uses structured output and no temperature","live refusal raises"]],["mcp",["mcp server end to end"]],["orchestrator",["full run completes with gates in order","router logs every decision","rejection stops before brief","approval payload shows synthetic label","off brand trend is revised then passes","unfixable output is blocked","checkpoint persists to sqlite","paused run can resume from checkpoint","router eligibility"]],["rollout",["team shape","weekly rows complete","everyone attended a session","committed csvs match generator","generator is deterministic","story shape","readouts quote the data","readiness responses","survey has twelve questions","dashboard builds","dashboard cli","count traces on shipped examples","count traces per person","check copy","check copy exit codes","pack follows house style","pack has no placeholders or dates","synthetic label once per file","fictional said once at top of readme","quoted commands parse","main readme links the pack"]],["skills",["all skills present","every skill has required sections and io","synthetic skill says it is not research"]]]},"contact-intent-router":{"p":28,"s":2,"f":0,"g":[["core",["splits are fixed and disjoint","validation is stratified","checksum is enforced","every intent has one topic and a phrase","ece is zero when confidence matches accuracy","ece measures overconfidence","sensitive intent always goes to a person","probability on sensitive intents sends to a person","low confidence goes to a person and confident is automated","evaluate counts by hand","mask and decide agree","threshold reaches target on validation"]],["models",["tokenize","tfidf columns follow the label list even with missing classes","tfidf save load round trip","cnn trains is deterministic and round trips","finetune loop runs on a tiny random model"]],["replies speech",["every template passes its own guard","guard catches invented facts and secret requests","guard allows what the customer said and warnings","claude reply is used when it passes","claude reply falls back to template when guard fails","claude is not called for contacts going to a person","speech commands","router sends a stolen card to a person"]]]},"demand-forecast-anomaly":{"p":65,"s":0,"f":0,"g":[["anomaly",["episode grouping joins consecutive days","episode grouping handles nothing flagged","scoring arithmetic on a known case","a multi day incident caught once counts as caught","rows without an interval are not scored","unknown model scores nothing","direction matches which bound was crossed","unflagged rows carry no direction","widening the interval trades recall for precision","the detector finds most incidents at the operating level","bank holidays are not reported as incidents"]],["backtest",["folds are contiguous and do not overlap","every fold forecasts the full horizon","forecasts only ever cover dates after the origin","seasonal naive scores mase of about one","the feature models beat the baseline","mase scale matches the training window","scale is undefined for a window shorter than the season","early folds get no interval","intervals use only earlier folds","later data cannot change an earlier interval","coverage lands near the nominal level","a wider level gives a wider interval","accuracy excludes anomalous days","horizon is confounded with weekday","error by horizon names the weekday"]],["data",["is reproducible for a seed","a different seed gives a different series","covers the declared range","every injected anomaly day is labelled","no day is labelled without an injected cause","anomalies are a small minority","weekends are quieter than weekdays","bank holidays are quieter than ordinary days","counts are overdispersed relative to poisson","counts are non negative integers","csv round trip","anomaly dates are inside the series"]],["holidays",["easter matches known dates","2025 holidays match the published dates","new year substitutes when it falls at a weekend","christmas pair never collides","always eight standard holidays","holidays between filters to the window"]],["models",["features have no missing values","weekday dummies are one hot with monday as reference","features need nothing but the calendar","seasonal naive repeats the last matching weekday","feature models beat the baseline on a holdout","predictions are never negative","models are deterministic","every default model has a distinct name"]],["report",["writes the report and both charts","report states the headline numbers","report keeps the weekday warning","report is deterministic","operating level is one of the swept levels","cli generate writes a loadable csv","cli rejects an unknown command"]]]},"document-intake-automation":{"p":98,"s":0,"f":0,"g":[["api",["health needs no key","missing or wrong key is rejected","server without key refuses requests","extract invoice","extract email reports sender and attachment","same file twice is idempotent not a duplicate","reissued invoice is flagged as duplicate","unsupported file is rejected","decision flow and audit history","decision for unknown document is 404","invalid route is rejected","audit filter by route","dead letter log","review page lists pending and escapes values","review page when nothing is pending","resume url must be http","review form keeps the resume signature"]],["claude extractor",["request uses sonnet without temperature and sends the pdf","email context is included","model values are normalised and unparseable values lose confidence","refusal raises","missing output raises","extractor selection","api returns 502 when the extractor fails"]],["normalise",["shared normalisation cases","ocr repair only touches letters next to digits","amount with currency code and spaces","negative amount","leap day and invalid dates","name key ignores case punctuation and ampersand"]],["routing parity",["shared routing cases","default threshold matches js","required fields match js"]],["rules extractor",["invoice fields match ground truth","european number format is read","line items are read","scanned layout gets lower confidence","ocr slip in total is repaired but flagged","ocr slip in invoice number is not guessed","missing po is null with zero confidence","contract fields match ground truth","email attachment is extracted","delivery note is other","classify prefers the title when both words appear"]],["samples and eval",["generator is deterministic","committed data matches the generator","every sample has ground truth and awkward cases are present","eval value matching","eval gate detects regressions","offline eval meets the baseline"]],["validation",["clean invoice passes every check","totals that do not add up fail","line items not matching subtotal fail","due date before invoice date fails","unapproved supplier fails supplier and currency checks","wrong currency fails","duplicate lookup is used","contract checks","other document fails known type check"]]]},"kyc-compliance-agent-langgraph":{"p":35,"s":0,"f":0,"g":[["cli",["run status review round trip","rerun refuses then fresh restarts"]],["evaluation",["reference policy is perfect on every metric","skipping people is caught by tool recall","skipping the registry misses dissolved and unknown companies","an unneeded call can change the decision","memo drift is caught even when every decision is right","every case stops for a human","gate fails on regression and on any skipped human review","memo check reads real model formatting","trace records each step and the pause","rating depends on onboarding date not today","cli gate exit codes"]],["graph",["low risk case pauses for review then approves","rejection loops back to draft with comments","high risk case is declined","invalid case fails fast","tool loop has a ceiling","state survives a fresh process","draft keeps only text blocks"]],["models",["case input validates and normalises","case input rejects bad values","risk bands"]],["rules",["clean case is low risk","sanctions hit alone is high","high risk case stacks factors"]],["tools",["sanctions exact hit","sanctions clean name","company found and not found","required documents reports missing"]]]},"llm-gateway":{"p":28,"s":8,"f":0,"g":[["app",["auth required","chat round trip and usage","budget returns 402","all providers down returns 503 with attempts","health and metrics","validation"]],["concurrency",["a burst gets no more through than the same requests in a queue","budget hold is released when every provider fails","budget hold is released when a provider raises something unexpected","an expired hold does not block budget","a key with no budget is never held","half open lets exactly one probe through","mock providers cost nothing and can be taken down"]],["router",["primary wins and is priced","retriable failure falls back","non retriable failure stops routing","budget hard stop","budget alert fires once","circuit opens after threshold and recovers","unconfigured provider is skipped","unknown model price is loud"]],["shared state",["rate limit returns 429 with retry after","cache serves a repeat for free and only to the same client","cache is off unless asked for","job is queued processed and only visible to its owner","job over budget fails cleanly","health reports which storage is in use","per replica sqlite lets a client overspend"]]]},"marcomms-request-agent":{"p":32,"s":0,"f":0,"g":[["all",["complete brief has no gaps","working days skip weekends","each missing field is one question","short lead time is flagged with numbers","requester cannot approve own request","intranet needs no call to action","social needs an image","clean copy passes","banned phrase is whole phrase only","disclaimer needed only for regulated topic","sourced figure passes and unsourced fails","word limit is per channel","eval results are stable","sample briefs are deterministic","template uses only brief content and adds disclaimer","claude draft accepted when clean","claude gets one retry with the violations","claude falls back to template after two bad drafts","illegal transition is refused","full path leaves an audit trail and a task","only named approver can decide","changes requested goes back through review","draft with violations cannot be approved","wrike create task sends expected request","wrike error becomes tracker error","approval stands when tracker is down","api round trip"]]]},"member-services-ai-roadmap":{"p":17,"s":0,"f":0,"g":[["backlog",["every story has acceptance criteria and points","story ids are unique","four sprints within capacity"]],["score",["best possible use case scores five","worst possible use case scores one","higher cost lowers the score","higher member value raises the score","risk of five is never automated","decision bands","weights file is valid","weights must add up to one","ratings outside one to five are rejected","there are nine use cases with unique ids","ranking is sorted and stable","top three match the roadmap and backlog","complaints routing is not automated","published ranking is current"]]]},"rag-eval-service":{"p":44,"s":0,"f":0,"g":[["api",["api round trip","api validates input"]],["chunking",["chunks carry title and section","long sections split with overlap","corpus loads every document"]],["evaluate",["retrieval metrics","fact recall","lexical faithfulness rewards grounded sentences","run end to end offline","adversarial run offline","compare flags regressions in both directions"]],["guardrails",["screen blocks attacks","screen allows lookalikes","quality set is never blocked","adversarial set is well formed","leaks prompt detects copied instructions"]],["mcp server",["lists the four tools","ask gives the same answer as the pipeline","prompt injection is refused with no sources","check question names the category","search returns ranked passages and screens the query","list documents covers the corpus","stdio end to end like claude desktop","install keeps other servers and backs up","install creates config when missing","k is clamped to a sane range"]],["prompts",["versions load and fill placeholders","v2 adds security rules on top of v1","hash identifies exact text","unknown version is an error"]],["retrieval",["embedder is deterministic and normalised","hybrid search finds the right document","hits report which retriever found them","fusion scores descend"]]]},"reporting-exception-triage":{"p":45,"s":0,"f":0,"g":[["api",["submit and fetch","submit rejects bad payload","unknown ids 404","issue impact","approval flow","investigation queue"]],["cli eval",["ac26 ac27 cli end to end"]],["data",["ac1 volume days systems","ac2 same seed same data","ac3 seven issues two share a system","ac4 populations non empty and in scope","ac5 duplicate uti uses window and ignores amends","ac6 unknown families only in last 15 days","ac7 unknown family design","ac8 about 60 percent raise an exception","ac9 quarter generic","ac10 missing and corrected","ac11 history linked new not","message wording varies"]],["narrative",["ac23 template narratives are grounded","template mentions issue and approval","ac24 guard rejects invented number","ac24 guard rejects invented issue id","guard accepts grounded llm output","refusal falls back to template","no llm by default"]],["pipeline",["ac14 no auto link outside scope in batch","ac14 validation blocks high confidence out of scope","ac15 ki001 code from new system is flagged","ac16 missing transaction never auto linked","ac16 validation unit missing txn","ac17 confidence bounded and monotonic","ac18 impact reconciles","ac19 impact sql in files with ctes","ac20 queue groups have counts and first seen","ac21 large impact needs named approver","ac22 audit rows for each exception","prior population finds corrected rows","lookalike ignores in scope issues","normalise strips values","threshold simulation and plateau","ece zero when perfectly calibrated","results are json serialisable"]],["separation",["ac12 only evaluation and generator read ground truth","ac13 threshold does not depend on test batch"]]]},"exhibitor-onboarding-sync":{"p":74,"s":0,"f":0,"g":[["all tests",["invoice approval control","a missing secret stops start-up with a helpful message","numeric and boolean settings are parsed strictly",".env.example contains only placeholders for secrets",".env is git-ignored","synthetic contracts are deterministic and valid once signed","floatEnv and listEnv parse strictly",".env.example has placeholders for the new secrets and no Anthropic key","no committed file contains an Anthropic API key","the synthetic eval set has 100 labelled, fictional emails and is deterministic","eval/emails.jsonl matches the generator (run `npm run eval:generate` if this fails)","summarise counts accuracy, people and wrong auto-routes correctly","the offline classifier still meets the saved baseline","a signature made with the shared secret verifies","works with Buffer bodies as well as strings","a tampered body is rejected","a signature made with a different secret is rejected","a missing header is rejected","a malformed header is rejected","an old timestamp is rejected (replay protection)","webhook -> invoice + onboarding tasks","finance mock + OAuth2 client credentials","CRM mock","MongoDB store","MongoDB store: approvals and email triage","backoff doubles each attempt and is capped","jitter keeps the delay between half and all of the exponential value","a call that fails twice then succeeds resolves on attempt 3","gives up after maxAttempts and reports how many were made","non-retryable errors (4xx) are not retried","offline classifier","routing and logging","Anthropic classifier (fake client, no network)","POST /webhooks/email","a complete contract.signed payload is valid","non-objects are rejected","the wrong event type is rejected","missing nested fields are each reported","bad email, currency and amount are rejected","amounts must be whole minor units","IDs with unsafe characters are rejected"]]]},"hr-onboarding-automation":{"p":54,"s":0,"f":0,"g":[["all tests",["30 records, deterministic for the same seed and base date","exactly 6 bad records, 2 of each kind, and they fail validation as expected","some valid records are messy, to exercise normalisation","every email address ends in .example","valid start dates stay in the future whatever the base date","committed data file has 30 records and only .example addresses","AC-11/12: a clean draft passes and is used as written","AC-11/12: guard fails and falls back to the template (empty)","AC-11/12: guard fails and falls back to the template (salary)","AC-11/12: guard fails and falls back to the template (pension)","AC-11/12: guard fails and falls back to the template (benefits)","AC-11/12: guard fails and falls back to the template (holiday)","AC-11/12: guard fails and falls back to the template (policy)","AC-11/12: guard fails and falls back to the template (probation)","AC-11/12: guard fails and falls back to the template (currency)","AC-11/12: guard fails and falls back to the template (number)","AC-11/12: guard fails and falls back to the template (link)","AC-11/12: guard fails and falls back to the template (email)","AC-11/12: guard fails and falls back to the template (placeholder)","AC-11/12: guard fails and falls back to the template (wrongName)","AC-11/12: guard fails and falls back to the template (tooShort)","AC-11/12: guard fails and falls back to the template (tooLong)","refusal and max_tokens stop reasons fail the guard","a forbidden term is allowed when it is in the record itself","the template only uses record fields and passes its own guard","the subject is built by code","the file runs as an n8n Code node and keeps input fields","the file runs as a Code by Zapier step","test/helpers.js","each missing required field gets its own error","missing manager gives errors on both manager fields","start date in the past is rejected","today is allowed as a start date","unparseable and impossible dates are rejected","more than 365 days ahead is rejected","unknown department, employment type and equipment are rejected","invalid email addresses are rejected","messy input is normalised","date formats are read in British order","checklist combines base, department, employment and equipment rules","different departments get different checklists","accepted output is flat and mappable","rejected output carries errors and errors_text","londonToday uses the London calendar date","the file runs as an n8n Code node","the file runs as a Code by Zapier step with string inputs","AC-21/35: committed workflow matches the build output","Code nodes hold the JS files byte for byte","every connection points at a node that exists, and every node is connected","the Validate node code works with a fake n8n $input","the LLM request uses the shared prompt, the model and effort low","nothing is sent unless the decision is approve","all six log events are written","no credentials or keys in the workflow"]]]}};
+  var curMode='demo';
+  function mode(m){curMode=m;var t=m==='tests';$('demo-tv').hidden=!t;['demo-item','demo-stage','demo-steps','demo-res'].forEach(function(i){$(i).style.display=t?'none':'';});if(t)$('demo-scn').textContent='';
+    $('demo-note').textContent=t?'Real results from a run on a clean copy of the repository on 23 December 2026.':'A worked example with made-up data, not the build running live. Click any step to jump to it.';
+    $('demo-end').style.display='';var sw=$('demo-sw');sw.style.display=(T[cur]&&D[cur])?'':'none';sw.textContent=t?'Watch the demo':'See the tests';}
+  function testsDone(){clear();var v=T[cur];[].forEach.call($('tv-l').querySelectorAll('li'),function(li){li.className='ok';});$('tv-n').textContent=v.p;var b=$('demo-bar');b.style.transition='none';b.style.width='100%';}
+  function tests(name){
+    clear();cur=name;mode('tests');var v=T[name];
+    $('demo-t').textContent=name;$('demo-s').textContent='What the automated checks cover, in plain words';
+    $('tv-t').textContent=v.p;$('tv-n').textContent='0';
+    $('tv-k').textContent=v.s?v.s+' more are skipped unless a live service is connected.':'None failed. None skipped.';
+    var box=$('tv-l');box.textContent='';var lis=[];
+    v.g.forEach(function(g){var h=document.createElement('h4');h.textContent=g[0];box.appendChild(h);var ul=document.createElement('ul');g[1].forEach(function(n){var li=document.createElement('li'),i=document.createElement('i'),sp=document.createElement('span');sp.textContent=n;li.appendChild(i);li.appendChild(sp);ul.appendChild(li);lis.push(li);});box.appendChild(ul);});
+    document.querySelector('.dbody').scrollTop=0;var bar=$('demo-bar');bar.style.transition='none';bar.style.width='0';
+    if(reduce){testsDone();return;}
+    var dt=Math.max(14,Math.min(60,5200/lis.length)),total=300+lis.length*dt;
+    timers.push(setTimeout(function(){bar.style.transition='width '+total+'ms linear';bar.style.width='100%';},60));
+    lis.forEach(function(li,i){timers.push(setTimeout(function(){li.className='ok';$('tv-n').textContent=Math.round((i+1)/lis.length*v.p);if(i%3===0)li.scrollIntoView({block:'nearest'});},300+i*dt));});
+    timers.push(setTimeout(function(){$('tv-n').textContent=v.p;},total+40));
+  }
+  $('demo-sw').addEventListener('click',function(){if(curMode==='tests'){useAlt=false;play(cur);}else tests(cur);});
+  document.querySelectorAll('.b').forEach(function(card){
+    var name=card.querySelector('h3').textContent.trim();if(!D[name])return;
+    if(T[name]){var tb=document.createElement('button');tb.type='button';tb.className='watch t2';tb.textContent='See the tests';tb.addEventListener('click',function(){if(!dlg.open)dlg.showModal();tests(name);});card.querySelector('.act').prepend(tb);}
+    var b=document.createElement('button');b.type='button';b.className='watch';b.textContent='Watch what it does';
+    b.addEventListener('click',function(){useAlt=false;if(!dlg.open)dlg.showModal();play(name);});
+    card.querySelector('.act').prepend(b);
+  });
+  $('demo-x').addEventListener('click',function(){dlg.close();});
+  dlg.addEventListener('close',clear);
+  dlg.addEventListener('click',function(e){if(e.target===dlg)dlg.close();});
+  $('demo-again').addEventListener('click',function(){if(!cur)return;if(curMode==='tests')tests(cur);else play(cur);});
+  $('demo-end').addEventListener('click',function(){if(!cur)return;if(curMode==='tests')testsDone();else finish(view(cur));});
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
